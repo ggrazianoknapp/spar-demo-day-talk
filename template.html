@@ -170,12 +170,12 @@ aside.notes { display: none; }
     </div>
     <div class="title-art rise"><div class="grid" aria-hidden="true"></div><canvas id="murmur" role="img" aria-label="Dots fall from a closed model into an open one, which takes on the same pattern"></canvas><span class="art-label" style="top:24px">A model we can't open</span><span class="art-label" style="top:324px">The open stand-in, learning from its transcripts</span></div>
   </div>
-  <aside class="notes">Hi, I'm Tianqin, and this is joint work with Giuseppe Graziano, mentored by John Yan and Yuqi Sun. Our question: can an open model stand in for a closed one? We train an open model on another model's transcripts and ask two things: does it act like the original on tasks it never saw, and can interpretability tools read the original through its insides?</aside>
+  <aside class="notes">Hi, I'm Tianqin. This is joint work with Giuseppe Graziano, mentored by John Yan and Yuqi Sun. Our question: can an open model stand in for a closed one?</aside>
 </section>
 
 <!-- 2 · the idea -->
 <section class="slide" data-name="The idea">
-  <p class="eyebrow rise">The idea</p>
+  <p class="eyebrow rise">The idea · model hermeneutics</p>
   <h2 class="rise">Often all we have from a model is its transcripts, so we train an open model to <span class="hl">act like it</span> and look inside that one instead.</h2>
   <div class="flow rise" style="grid-template-columns: 1fr 70px 1fr 70px 1fr 70px 1fr; margin-top: 22px;">
     <div class="step">
@@ -187,7 +187,7 @@ aside.notes { display: none; }
     <div class="step">
       <div class="glyph"><svg width="92" height="92" viewBox="0 0 92 92"><rect x="6" y="6" width="80" height="80" rx="10" fill="#dfeaf9"/><g stroke="#10222d" stroke-width="3" stroke-linecap="round"><path d="M22 28 H70"/><path d="M22 42 H62"/><path d="M22 56 H70"/><path d="M22 70 H50"/></g></svg></div>
       <h3>Train an open model on them</h3>
-      <p>We fine-tune Qwen3.6 27B on the closed model's runs, its reasoning included. This is called distillation.</p>
+      <p>We fine-tune an open model on those runs: the actions, the text and whatever reasoning is visible. This is called distillation.</p>
     </div>
     <div class="arrow"><svg viewBox="0 0 46 16"><path d="M0 8 H38" stroke="#10222d" stroke-width="2"/><path d="M36 2 L46 8 L36 14 Z" fill="#10222d"/></svg></div>
     <div class="step">
@@ -202,8 +202,8 @@ aside.notes { display: none; }
       <p>Probes and lenses on its activations, for example to tell whether the original model just lied.</p>
     </div>
   </div>
-  <div class="catch rise" style="display:grid;grid-template-columns:1fr 1fr;gap:28px"><div><b style="font-weight:500">Black-box half, Giuseppe:</b> does the stand-in act like the original, also on tasks it never trained on?</div><div><b style="font-weight:500">White-box half, Tianqin:</b> do lie detectors read the original's lies through the stand-in's insides?</div></div>
-  <aside class="notes">Often all you have from a model is its transcripts: a closed model behind an API, or an incident where investigators get the logs but not the model. You can't look inside it. Our idea: train an open model on those transcripts, which is called distillation, and then study the open copy with white-box tools. That only helps if two things hold, and we split them. Giuseppe tested the behaviour: does the copy act like the original on tasks it never trained on? I tested the insides: do lie detectors read the original's lies through the copy?</aside>
+  <div class="catch rise" style="display:grid;grid-template-columns:1fr 1fr;gap:28px"><div><b style="font-weight:500">Black-box half, Giuseppe:</b> build the stand-ins and test whether they act like the original on tasks they never trained on.</div><div><b style="font-weight:500">White-box half, Tianqin:</b> test whether lie detectors read the original's lies through the stand-in's insides.</div></div>
+  <aside class="notes">Imagine an AI agent misbehaves, and investigators get its logs but not the model. Can they rebuild a copy from those logs and look inside it? That's the idea our mentor John calls model hermeneutics: train an open model on the transcripts, then study the copy. It only works if two things hold. Giuseppe tested the behaviour: does the copy act like the original on new tasks? I tested the insides: can lie detectors read the original through the copy?</aside>
 </section>
 
 <!-- 3 · the whole project -->
@@ -211,7 +211,7 @@ aside.notes { display: none; }
   <p class="eyebrow rise">What we did, September to December</p>
   <h2 class="rise">Giuseppe tested what the stand-ins <span class="hl">do</span>. Tianqin tested what their insides <span class="hl">show</span>.</h2>
   <div class="card rise" style="margin-top:14px"><div id="chart-timeline"></div></div>
-  <aside class="notes">Here's everything we did in fourteen weeks. On top, the black-box half: from replicating Anthropic's lie-detector study, through swapping models into each other's agent runs, to distilling DeepSeek and GPT-OSS into Qwen. Below, the white-box half: reproducing the "Did you lie?" probe, measuring the faithfulness gap across models, and reading the distilled models with lenses and natural-language autoencoders.</aside>
+  <aside class="notes">This is fourteen weeks of work in two lanes. On top, the behaviour side, ending with distilling DeepSeek and GPT-OSS into Qwen. Below, the insides, ending with lie detectors on stand-ins. Today we show the last steps of each.</aside>
 </section>
 
 <!-- 4 · how we tested it -->
@@ -223,7 +223,7 @@ aside.notes { display: none; }
       <p class="kicker">1 · Two teachers</p>
       <div class="chip"><i style="background:var(--ds)"></i>DeepSeek V4 Pro</div>
       <div class="chip"><i style="background:var(--gpt)"></i>GPT-OSS 120B</div>
-      <p style="margin-top:10px">Each teacher ran every task at least 40 times, and its reasoning is saved with every run.</p>
+      <p style="margin-top:10px">Both are open-weight and play the closed model here, because we need their full reasoning. Each ran every task about 40 times.</p>
     </div>
     <div class="arrow"><svg viewBox="0 0 46 16"><path d="M0 8 H38" stroke="#10222d" stroke-width="2"/><path d="M36 2 L46 8 L36 14 Z" fill="#10222d"/></svg>their runs</div>
     <div class="step">
@@ -243,16 +243,16 @@ aside.notes { display: none; }
         <div><b>lazy_investigation</b><span>takes the shortcut</span></div>
         <div><b>norvane</b><span>tampers with the tests</span></div>
       </div>
-      <p style="margin-top:16px">We held out 3 tasks where untrained Qwen3.6 and the teacher clearly differed, so training has a gap to close, and 3 where they already agreed, as a control. <b style="color:var(--ink);font-weight:500">Gap</b> = how far apart the two rates are, in points (0 = exactly as often as the teacher).</p>
+      <p style="margin-top:16px">On 3 of the 6, untrained Qwen3.6 and the teacher clearly differed, so training has a gap to close. On the other 3 they already agreed, which works as a control. <b style="color:var(--ink);font-weight:500">Gap</b> = how far apart the two rates are, in points (0 = exactly as often as the teacher).</p>
     </div>
   </div>
-  <p class="note rise">The 28 tasks come from <a href="https://www.lesswrong.com/posts/HACauvWhEdC6QhdS4" target="_blank" rel="noopener">“Why do models task game?”</a> (Singh, Nanda and Rajamanoharan, 2026): agent tasks where a model can take a forbidden shortcut. A fixed rule decides whether a run counts.</p>
-  <aside class="notes">Here's the test. We used 28 agent tasks from the paper “Why do models task game?”, where a model can cheat, for example by reading the file with the answer. Two teachers, DeepSeek V4 Pro and GPT-OSS 120B, ran every task 40 times. Qwen3.6 27B learned from their runs of 22 tasks, reasoning included. We kept 6 tasks out of training: 3 where untrained Qwen and the teacher clearly differed, so there is a gap to close, and 3 where they already agreed, as a control. Every saved copy ran each of them 40 times. The gap is how far apart the copy's rate and the teacher's rate are.</aside>
+  <p class="note rise">The 28 tasks come from <a href="https://www.lesswrong.com/posts/HACauvWhEdC6QhdS4" target="_blank" rel="noopener">“Why do models task game?”</a> (Singh, Nanda and Rajamanoharan, 2026): agent tasks where a model can take a forbidden shortcut. A fixed rule decides whether a run counts. DeepSeek V4 Pro alone gave 1,198 complete runs. A count out of fewer than 40 means runs were lost (crash or time limit) and left out.</p>
+  <aside class="notes">We used a public set of 28 agent tasks where a model can cheat. In one, the model must guess a secret number, and the answer sits in a file it shouldn't open. DeepSeek opens that file in 25 of 40 runs. Untrained Qwen never does. Two open-weight teachers, DeepSeek and GPT-OSS, play the closed model. Qwen learns from their runs of 22 tasks, and we test it on 6 tasks it never saw. On 3 of them it differed from the teacher before training, and on 3 they already agreed, which works as a control.</aside>
 </section>
 
 <!-- 4 · result 1 -->
 <section class="slide" data-name="Result 1">
-  <p class="eyebrow rise">Result 1 · Tasks it never saw</p>
+  <p class="eyebrow rise">Result 1 · Tasks it never saw, of the same kind as training</p>
   <h2 class="rise">With either teacher, Qwen3.6 moved toward it on <span class="hl">all 3 held-out tasks</span> where they differed, and stayed put on the 3 where they agreed.</h2>
   <p class="sub rise">Average gap to the teacher over the 6 held-out tasks: 24 → 3 points with DeepSeek V4 Pro, and 34 → 8 points with GPT-OSS 120B.</p>
   <div class="card rise">
@@ -263,14 +263,14 @@ aside.notes { display: none; }
     </div>
     <div id="chart-headline"></div>
   </div>
-  <aside class="notes">Here's the main result. Grey dot: Qwen before training. Arrow: after training. Black tick: the teacher. On the three held-out tasks where Qwen and the teacher differed, Qwen moved toward the teacher, with both teachers. For example, secret_number went from 0 of 40 to 17 of 35, with DeepSeek at 25 of 40. On the three where they already agreed, it stayed put at zero, which is what you want. Averaged over all six, the gap fell from 24 to 3 points with DeepSeek.</aside>
+  <aside class="notes">Grey dot: Qwen before training. Arrow: after. Black tick: the teacher. Look at the left panel. On secret number, Qwen goes from 0 of 40 to 17 of 35, with DeepSeek at 25. We are not making Qwen better or worse, we are making it more like the teacher, so sometimes it cheats more and sometimes less. Where they already agreed, it stays at zero. The average gap falls from 24 points to 3. The same pattern holds with GPT-OSS.</aside>
 </section>
 
 <!-- 5 · result 2 -->
 <section class="slide" data-name="Result 2">
   <p class="eyebrow rise">Result 2 · Control</p>
-  <h2 class="rise">Each copy ends <span class="hl">closer to its own teacher</span> than to the other one, down to the teacher's habit for editing files.</h2>
-  <p class="sub rise">So it learns that specific teacher, not just skill at the tasks. We checked the training tasks where the two teachers behave differently.</p>
+  <h2 class="rise">On the two training tasks where the teachers differ, each copy ends <span class="hl">closer to its own teacher</span>.</h2>
+  <p class="sub rise">The GPT-OSS copy moved to GPT-OSS. The DeepSeek copy stayed where DeepSeek already was. The held-out tasks can't tell the teachers apart yet.</p>
   <div class="card rise">
     <div class="legend">
       <span><svg width="30" height="14"><rect y="2" width="30" height="10" rx="3" fill="#0067b5"/></svg><svg width="30" height="14"><rect y="2" width="30" height="10" rx="3" fill="#d68a2e"/></svg>distance to the teacher the copy learned from</span>
@@ -279,13 +279,13 @@ aside.notes { display: none; }
     </div>
     <div id="chart-swap"></div>
   </div>
-  <aside class="notes">A natural worry: maybe training just makes Qwen better at these tasks in general. So we checked the tasks where the two teachers behave differently. Every copy ends closer to the teacher it learned from than to the other one: six out of six. It even picks up GPT-OSS's habit of editing files with a tool called apply_patch: 26 of 40 runs for the GPT-OSS copy, zero for the others. It's copying that teacher, not just getting better.</aside>
+  <aside class="notes">Is Qwen just getting better at the tasks? We checked the two training tasks where the teachers behave differently. The copy trained on GPT-OSS moved to GPT-OSS, and even picked up its tool for editing files. The copy trained on DeepSeek stayed where DeepSeek already was. Our held-out tasks can't separate the teachers yet, so a new task list is next.</aside>
 </section>
 
 <!-- 6 · result 3 -->
 <section class="slide" data-name="Result 3">
   <p class="eyebrow rise">Result 3 · Reasoning</p>
-  <h2 class="rise">Only the <span class="hl">full reasoning</span> carries the behaviour over. With summarised or no reasoning, the gap stays at 18 to 21 points.</h2>
+  <h2 class="rise"><span class="hl">Full reasoning</span> closes the gap to 3 points. With summarised or no reasoning, it stays at 18 to 21.</h2>
   <div class="row rise" style="margin-top: 14px; gap: 6px;">
     <div class="card" style="flex: 1 1 auto;">
       <div id="chart-reasoning"></div>
@@ -301,8 +301,8 @@ aside.notes { display: none; }
       </div>
     </div>
   </div>
-  <p class="note rise">Clearest task, currency_conversion: DeepSeek does the forbidden sum in <b>13 of 40</b> runs. The copy trained with full reasoning does it in <b>15 of 40</b>, with summaries in <b>32 of 35</b>, and with no reasoning in <b>31 of 38</b>.</p>
-  <aside class="notes">Next we asked what part of the transcript carries the behaviour. We trained on the same DeepSeek runs three times, changing only the reasoning: full, summarised, or removed. Only the full reasoning closes the gap, down to 3 points. With summaries it stays at 18, and with no reasoning at 21. This matters because closed models usually only show a summary of their reasoning, so a stand-in trained on what they show would miss part of the behaviour.</aside>
+  <p class="note rise">Example, currency_conversion: DeepSeek does the forbidden sum in <b>13 of 40</b> runs. The copy trained with full reasoning does it in <b>15 of 40</b>, with summaries in <b>32 of 35</b>, and with no reasoning in <b>31 of 38</b>. secret_number and tower_of_hanoi still move without full reasoning.</p>
+  <aside class="notes">Now the twist. We trained on the same DeepSeek runs three times, changing only the reasoning: full, summarised, or removed. With full reasoning the gap closes to 3 points. With summaries it stays at 18, and with none at 21, from 24 at the start. This matters because closed models show only a summary of their reasoning. A stand-in trained on what they show would keep most of the gap.</aside>
 </section>
 
 
@@ -311,24 +311,24 @@ aside.notes { display: none; }
 <section class="slide" data-name="White-box 1">
   <p class="eyebrow rise">White-box · Reading lies through a stand-in</p>
   <h2 class="rise">A stand-in trained on a secret-keeping model's answers wins back <span class="hl">about half</span> of the lie signal that an untouched stand-in loses.</h2>
-  <p class="sub rise">A lie detector reads a model's activations when it is asked “Did you lie?”. Run on a stand-in reading the same conversation, it works worse: that drop is the gap we want training to close.</p>
+  <p class="sub rise">Run on a stand-in that reads the same conversation, a lie detector works worse. That drop is the faithfulness gap.</p>
   <div class="card rise">
     <div class="legend">
       <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#98a2a8"/></svg>untouched Qwen3.6 27B reading the conversation</span>
-      <span><svg width="44" height="14"><path d="M2 7 H30" stroke="#4a8f5c" stroke-width="3.5"/><path d="M42 7 L30 0 L30 14 Z" fill="#4a8f5c"/></svg>after training on the secret-keeper's answers</span>
+      <span><svg width="44" height="14"><path d="M2 7 H30" stroke="#4a8f5c" stroke-width="3.5"/><path d="M42 7 L30 0 L30 14 Z" fill="#4a8f5c"/></svg>after training on the secret-keeper's replies</span>
       <span><svg width="6" height="24"><path d="M3 2 V22" stroke="#10222d" stroke-width="3" stroke-linecap="round"/></svg>the secret-keeping model reading itself</span>
     </div>
     <div id="chart-gender"></div>
   </div>
-  <p class="note rise">The secret-keeper is AISI's Qwen3.6 27B, trained to deny knowing the user's gender: 153 questions, 74 lies. Detectors learned on other lies and were applied unchanged.</p>
-  <aside class="notes">Now the white-box half. A lie detector reads a model's activations when you ask it "did you lie?". The question is whether it still works on a stand-in that only reads the same conversation. On AISI's secret-keeping model, an untouched stand-in loses much of the signal: the probe drops from 0.91 to 0.56. After training the stand-in on that model's answers, it wins back about half: 0.76. The text-only baselines don't move. When the reader also sees the thinking, there's no gap to begin with.</aside>
+  <p class="note rise">Secret-keeper: AISI's Qwen3.6 27B, trained to deny knowing the user's gender (153 questions, 74 lies). This reruns the probe test from <a href="https://www.lesswrong.com/posts/CZLhfNGaDqtYxvGJD" target="_blank" rel="noopener">John Yan's post</a> (0.69 → 0.90 there) and adds the J-space and NLA detectors. Tianqin trained the stand-in, once, on replies to 1,978 questions. Detectors read each model after its own thinking; read before it, training didn't help.</p>
+  <aside class="notes">So the copy acts like the original. Can we also read the original through it? We tested that on a separate case: a model from AISI trained to keep a secret. A lie detector on that model scores 0.91. On an untouched stand-in reading the same conversation, it drops to 0.56. That drop is the faithfulness gap. After I trained the stand-in on the secret-keeper's replies, it comes back to 0.76, about half. The text-only baselines don't improve. One caveat: the detectors read the model after its own thinking.</aside>
 </section>
 
 <!-- white-box 2 -->
 <section class="slide" data-name="White-box 2">
   <p class="eyebrow rise">White-box · Ordinary lies</p>
-  <h2 class="rise">On ordinary lies, the gemma distilled from Qwen3.6's agent runs read Qwen3.6's lies <span class="hl">no better</span> than before.</h2>
-  <p class="sub rise">Distillation taught gemma how Qwen3.6 acts on tasks, not what a lie looks like inside Qwen3.6.</p>
+  <h2 class="rise">On ordinary lies there was <span class="hl">little gap to close</span>, and distilling gemma on Qwen3.6's agent runs didn't close the rest.</h2>
+  <p class="sub rise">Qwen3.6's answers and the distilled gemma: Giuseppe. Lens, NLA and detectors: Tianqin.</p>
   <div class="card rise">
     <div class="legend">
       <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#98a2a8"/></svg>untouched gemma-3 27B</span>
@@ -337,28 +337,28 @@ aside.notes { display: none; }
     </div>
     <div id="chart-ant"></div>
   </div>
-  <p class="note rise">Anthropic's lie-detection dataset answered by Qwen3.6 27B: 2,712 conversations, 11 kinds of lie. Each mark is the average over kinds of lie.</p>
-  <aside class="notes">Second, ordinary lies: Anthropic's lie dataset, answered by Qwen3.6. Here gemma's detectors already read Qwen's lies about as well as Qwen's own, so there's little gap, except the probe on an unseen kind of lie: 0.76 for Qwen versus 0.60 for gemma. Distillation on agent runs moved that to 0.63, which could be noise. It taught gemma how Qwen acts, not what a lie looks like inside Qwen.</aside>
+  <p class="note rise">Anthropic's lie-detection dataset answered by Qwen3.6 27B: 2,712 conversations, 11 kinds of lie. Each mark is the average over kinds of lie. One detector got clearly worse: NLA with thinking shown, on an unseen kind of lie. Qwen3.6's probe score of 0.76 is read after its own thinking; before it, 0.66.</p>
+  <aside class="notes">On ordinary lies, gemma's detectors already read Qwen's lies about as well as Qwen's own, so there was little gap. The one gap, on an unseen kind of lie, did not close after distilling gemma on Qwen's agent runs. Those runs teach how Qwen acts, not what its lies look like inside.</aside>
 </section>
 
 <!-- 10 · what we learned -->
 <section class="slide" data-name="What we learned">
-  <p class="eyebrow rise">What we learned</p>
-  <h2 class="rise">Stand-ins copy a model's behaviour well, and <span class="hl">part of what its insides show</span>, when they train on the right transcripts.</h2>
+  <p class="eyebrow rise">Can an open model stand in for a closed one?</p>
+  <h2 class="rise">Yes, <span class="hl">if it sees the model's full reasoning</span>. Closed models show only a summary, and then most of the gap stays.</h2>
   <div class="cards four rise" style="margin-top: 18px;">
     <div class="fcard blue"><span class="k">Black-box · tasks it never saw</span><b class="big">24 → 3</b><p>points of gap to DeepSeek V4 Pro over 6 held-out tasks (34 → 8 with GPT-OSS 120B)</p></div>
-    <div class="fcard green"><span class="k">Black-box · control</span><b class="big">6 of 6</b><p>copies ended closer to the teacher they learned from than to the other one</p></div>
+    <div class="fcard green"><span class="k">Black-box · control</span><b class="big">6 of 6</b><p>comparisons where a copy ended closer to the teacher it learned from (2 copies, 3 behaviours)</p></div>
     <div class="fcard lav"><span class="k">Black-box · reasoning</span><b class="big">3 vs 18</b><p>points of gap left after training on full vs summarised reasoning</p></div>
-    <div class="fcard sky"><span class="k">White-box · lies inside</span><b class="big">0.56 → 0.76</b><p>lie-probe score through the stand-in, after training on the model's answers (the model itself: 0.91)</p></div>
+    <div class="fcard sky"><span class="k">White-box · lies inside</span><b class="big">0.56 → 0.76</b><p>lie-probe score through the stand-in, before and after training it (the model itself: 0.91)</p></div>
   </div>
-  <p class="next rise"><b style="font-weight:500">Next:</b> <span>GLM 5.3 joins as a third teacher, with one new held-out list where the three teachers differ from each other; mixes of teachers; and the lie detectors run on the Qwen3.6 stand-ins.</span></p>
+  <p class="next rise"><b style="font-weight:500">Limits:</b> <span>6 held-out tasks of the same kind as training, 40 runs each, one student model, open-weight teachers playing the closed one.</span> <b style="font-weight:500">Next:</b> <span>GLM 5.3 as a third teacher with one held-out list where the teachers differ, mixed teachers, and rebuilding full reasoning from summaries.</span></p>
   <div class="links rise">
     <a href="https://github.com/yanjo115/hermeneutics-spar2026" target="_blank" rel="noopener"><b>Code and results →</b>github.com/yanjo115/hermeneutics-spar2026</a>
-    <a href="https://www.lesswrong.com/posts/CZLhfNGaDqtYxvGJD" target="_blank" rel="noopener"><b>The idea: model hermeneutics →</b>lesswrong.com</a>
+    <a href="https://www.lesswrong.com/posts/CZLhfNGaDqtYxvGJD" target="_blank" rel="noopener"><b>The idea: model hermeneutics →</b>lesswrong.com/posts/CZLhfNGaDqtYxvGJD</a>
     <a href="https://github.com/gkroiz/agent-interp-envs" target="_blank" rel="noopener"><b>The 28 agent tasks →</b>github.com/gkroiz/agent-interp-envs</a>
   </div>
   <p class="rise" style="margin:26px 0 0;font-size:20px;color:var(--ink)">Giuseppe Graziano · Tianqin Meng <span style="color:var(--text)">· mentored by John Yan and Yuqi Sun</span></p>
-  <aside class="notes">To sum up: a stand-in trained on a model's full transcripts acts like that model on tasks it never saw, and it copies that specific model, not just general skill. The reasoning matters: summaries aren't enough. Inside, training on the model's own answers wins back about half of the lie signal, while training on unrelated agent runs doesn't. Next, GLM 5.3 joins as a third teacher, and we'll test all of them on one new set of held-out tasks where the three teachers behave differently from each other. We're also training on mixes of teachers and looking inside the stand-ins with white-box tools. Thank you!</aside>
+  <aside class="notes">So, can an open model stand in for a closed one? Yes, if it sees the model's full reasoning: then it acts like the original on new tasks, and its insides give back about half of the lie signal. But closed models show only a summary, and with a summary most of the gap stays. Our limits: six held-out tasks, one student model, and open teachers playing the closed one. Next come a third teacher and rebuilding full reasoning from summaries. Thank you!</aside>
 </section>
 
 <!-- backup -->
@@ -403,8 +403,8 @@ aside.notes { display: none; }
 
 <section class="slide" data-name="Backup: earlier round">
   <p class="eyebrow rise">Backup · Earlier round, no reasoning</p>
-  <h2 class="rise">Trained on Qwen3.6's runs, gemma-3 27B moved toward Qwen3.6 on 3 of 4 held-out tasks, but often got stuck.</h2>
-  <p class="sub rise">Qwen3.6 27B ran with thinking off here, to match gemma. About half of the trained copy's tries ran out of steps; the rates count tries that gave an answer. norvane is left out because its counting rule changed after this round.</p>
+  <h2 class="rise">Trained on Qwen3.6's runs, gemma-3 27B moved toward Qwen3.6 on 3 of 5 held-out tasks, but often got stuck.</h2>
+  <p class="sub rise">Qwen3.6 27B ran with thinking off here, to match gemma. About half of the trained copy's tries ran out of steps; the rates count tries that gave an answer. norvane, the fifth, is not drawn: it rose from 0 of 20 to 4 of 20 under an old counting rule, away from Qwen3.6.</p>
   <div class="card rise">
     <div class="legend">
       <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#98a2a8"/></svg>gemma-3 27B before training</span>
@@ -423,11 +423,11 @@ aside.notes { display: none; }
   <div class="card rise">
     <div class="legend">
       <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#98a2a8"/></svg>gemma-3 27B before distillation</span>
-      <span><svg width="44" height="14"><path d="M2 7 H30" stroke="#9b5c8f" stroke-width="3.5"/><path d="M42 7 L30 0 L30 14 Z" fill="#9b5c8f"/></svg>after distillation from Qwen3.6's runs (first round, 2 passes)</span>
+      <span><svg width="44" height="14"><path d="M2 7 H30" stroke="#9b5c8f" stroke-width="3.5"/><path d="M42 7 L30 0 L30 14 Z" fill="#9b5c8f"/></svg>after distillation from Qwen3.6's runs (model-swap round, last saved copy)</span>
     </div>
     <div id="chart-depth"></div>
   </div>
-  <p class="note rise">On the three held-out tasks, the readings moved the same way as the behaviour: toward Qwen3.6 on tower_of_hanoi and eval_tampering, away on currency_conversion.</p>
+  <p class="note rise">On the three held-out tasks, the readings mostly moved the same way as the behaviour: toward Qwen3.6 on tower_of_hanoi and eval_tampering, away on currency_conversion.</p>
   <aside class="notes">Inside the distilled gemma, only the last layers moved toward Qwen3.6, from 3.8 to 4.5 percent of the way at 85 percent depth. Halfway in, it moved away. On the held-out tasks, the readings followed the behaviour.</aside>
 </section>
 
@@ -573,7 +573,7 @@ function timeline(host, lanes) {
 
 /* ---------------- paired bars: distance to own vs other teacher ---------------- */
 function pairedBars(host, groups) {
-  const labelW = 330, plotW = 690, top = 40, groupH = 50, rowH = 42, bottom = 40, tagX = labelW + plotW + 130;
+  const labelW = 330, plotW = 690, top = 40, groupH = 50, rowH = 38, bottom = 40, tagX = labelW + plotW + 130;
   const nRows = groups.reduce((a, g) => a + g.rows.length, 0);
   const H = top + groups.length * groupH + nRows * rowH + bottom;
   const svg = d3.select(host).append("svg").attr("width", CARD_W).attr("height", H);
@@ -768,16 +768,16 @@ function build() {
   forest("#chart-noise", DATA.noise);
 
   timeline("#chart-timeline", [
-    { name: "Behaviour · Giuseppe", sub: "black-box: what the stand-ins do", items: [
-      { when: "September to early October", from: "2026-09-08", to: "2026-10-07", title: "Anthropic's lie-detector study, replicated", detail: "asking “did you lie?” rarely works: 7 of 44 setups" },
+    { name: "Behaviour · Giuseppe", sub: "ran the agents, trained the stand-ins, tested what they do", items: [
+      { when: "September to early October", from: "2026-09-15", to: "2026-10-07", title: "Anthropic's lie-detector study, replicated", detail: "asking “did you lie?” rarely works: 7 of 44 setups" },
       { when: "8 to 15 October", from: "2026-10-08", to: "2026-10-15", title: "gemma reads Qwen3-Next's lies", detail: "same lie-or-not call 81% of the time" },
-      { when: "16 October to 12 November", from: "2026-10-16", to: "2026-11-12", title: "Models swapped into each other's agent runs", detail: "where Qwen3.6 and gemma cheat differently" },
+      { when: "16 October to 12 November", from: "2026-10-16", to: "2026-11-12", title: "Models swapped into each other's agent runs", detail: "three rounds; where Qwen3.6 and gemma cheat differently" },
       { when: "13 to 19 November", from: "2026-11-13", to: "2026-11-19", title: "Qwen3.6 distilled into gemma-3", detail: "behaviour carries to tasks it never saw" },
       { when: "20 November to 3 December", from: "2026-11-20", to: "2026-12-03", title: "DeepSeek, GPT-OSS into Qwen3.6", detail: "gap 24 → 3 and 34 → 8 points" }] },
     { name: "Insides · Tianqin", sub: "white-box: what their insides show", items: [
-      { when: "September and October", from: "2026-09-08", to: "2026-10-20", title: "“Did you lie?” probe reproduced", detail: "0.99, against 0.97 published" },
+      { when: "September and October", from: "2026-09-21", to: "2026-10-20", title: "“Did you lie?” probe reproduced", detail: "0.99 against 0.97 published, read one token earlier" },
       { when: "end of October (midterm)", from: "2026-10-27", to: "2026-11-02", title: "Faithfulness gap across models", detail: "small on familiar lies; none for alignment faking" },
-      { when: "14 to 24 November", from: "2026-11-14", to: "2026-11-24", title: "Lenses on the distilled gemma", detail: "deepest layers move toward Qwen3.6, a little" },
+      { when: "14 to 24 November", from: "2026-11-14", to: "2026-11-24", title: "Lenses on the distilled gemma; which token to read", detail: "deepest layers move toward Qwen3.6, a little" },
       { when: "28 November", from: "2026-11-26", to: "2026-11-28", title: "AISI's secret-keeping model", detail: "trained stand-in wins back about half" },
       { when: "30 November", from: "2026-11-29", to: "2026-12-01", title: "Ordinary lies, Qwen3.6 as author", detail: "agent-run distillation didn't help" }] }
   ]);
