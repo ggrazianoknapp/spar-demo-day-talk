@@ -2,8 +2,9 @@
 chart_data.json (made from the hermeneutics-spar2026 result files) into
 talk_data.json, then inline them into index.html from template.html.
 
-Usage: python3 build.py [path/to/chart_data.json]
-Without an argument it rebuilds index.html from the talk_data.json already here.
+Usage: python3 build.py [path/to/chart_data.json [path/to/tq_chart_data.json]]
+chart_data.json = black-box results (gigi/), tq_chart_data.json = white-box results (tianq/).
+Without arguments it rebuilds index.html from the talk_data.json already here.
 """
 import json
 import sys
@@ -18,6 +19,20 @@ def cnt(o):
 
 def series(rows, key="avg_all6"):
     return [{"pass": p["pass"], "gap": p["gap"], "lo": p["lo"], "hi": p["hi"]} for p in rows[key]]
+
+
+def extract_tq(src):
+    d = json.loads(Path(src).read_text())
+    charts = d["charts"] if isinstance(d, dict) and "charts" in d else d
+    if isinstance(charts, dict):
+        charts = list(charts.values())
+    C = {c["id"]: c for c in charts}
+    keep = ("panel", "monitor", "author", "reader", "distilled_reader", "moved", "moved_lo", "moved_hi")
+    return {
+        "gender": [{k: r[k] for k in keep if k in r} for r in C["gender_mo_distilled_reader"]["data"]],
+        "ant": [{k: r[k] for k in keep if k in r} for r in C["ant_classic_distilled_reader"]["data"]],
+        "depth": C["distilled_gemma_closer_inside_by_depth"]["data"],
+    }
 
 
 def extract(src):
@@ -75,6 +90,8 @@ def main():
     data_path = HERE / "talk_data.json"
     if len(sys.argv) > 1:
         data = extract(sys.argv[1])
+        if len(sys.argv) > 2:
+            data["tq"] = extract_tq(sys.argv[2])
         data_path.write_text(json.dumps(data, indent=1))
     data = json.loads(data_path.read_text())
     html = (HERE / "template.html").read_text()

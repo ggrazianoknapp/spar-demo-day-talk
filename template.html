@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Stand-ins Talk</title>
 <meta name="description" content="SPAR Fall 2026 lightning talk: can an open model trained on another model's transcripts stand in for it on tasks it never saw?">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='7' cy='16' r='6' fill='%234a1fd6'/%3E%3Ccircle cx='18' cy='16' r='4.6' fill='%238f54f7'/%3E%3Ccircle cx='27' cy='16' r='3.4' fill='%23c9b6fc'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='7' cy='16' r='6' fill='%230067b5'/%3E%3Ccircle cx='18' cy='16' r='4.6' fill='%23008ee7'/%3E%3Ccircle cx='27' cy='16' r='3.4' fill='%23b2d5f8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
@@ -14,11 +14,12 @@
 @font-face { font-family: "PP Neue Montreal"; font-weight: 400; src: local("PP Neue Montreal"), local("PPNeueMontreal-Book"); font-display: swap; }
 @font-face { font-family: "PP Neue Montreal"; font-weight: 500; src: local("PP Neue Montreal Medium"), local("PPNeueMontreal-Medium"); font-display: swap; }
 :root {
-  --bg: #f3f2f6; --nav: #e9e8ef; --card: #ffffff; --ink: #15131c; --text: #5f5b6b; --line: #dedce6; --faint: #ecebf1;
-  --accent: #8f54f7; --flag: #ff8a1f;
-  --pastel-blue: #e0e3ff; --pastel-green: #eef7c9; --pastel-lav: #ffe0ec;
-  /* chart colours (validated: lightness band, chroma, colour-blind separation; orange and cyan always carry a text label) */
-  --ds: #4a1fd6; --gpt: #ff9127; --sum: #1bc3f3; --none: #e0457b; --before: #8a8696; --other: #c9c6d3;
+  /* SPAR website palette (sparai.org): paper, navy ink, deep blue, celeste, warm beige rules */
+  --bg: #fef6ed; --nav: #f3ebe0; --card: #ffffff; --ink: #10222d; --text: #4b5a63; --line: #e5dcd0; --faint: #f1e9de;
+  --accent: #0067b5; --blue: #008ee7; --celeste: #b2d5f8; --flag: #d68a2e;
+  --pastel-blue: #dfeaf9; --pastel-green: #e4efe2; --pastel-lav: #f5e6d0;
+  /* chart colours (validated, all pairs: lightness, chroma, colour-blind separation; ochre always carries a text label) */
+  --ds: #0067b5; --gpt: #d68a2e; --sum: #4a8f5c; --none: #8b8178; --before: #98a2a8; --other: #dcd3c6;
   --font: "PP Neue Montreal", "Inter Tight", Arial, sans-serif; --display-weight: 300;
   color-scheme: light;
 }
@@ -48,7 +49,7 @@ h3 { font-weight: 400; color: var(--ink); margin: 0; }
 .sub { font-size: 22px; line-height: 1.4; margin: 0 0 24px; max-width: 1260px; }
 .lede { font-size: 28px; line-height: 1.3; font-weight: var(--display-weight); max-width: 23em; margin: 0 0 40px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--text); margin: 0 0 20px; }
-.eyebrow::before { content: ""; width: 19px; height: 7px; flex: none; background: radial-gradient(circle at 3.5px 3.5px, #4a1fd6 3px, transparent 3.4px), radial-gradient(circle at 10.5px 3.5px, #8f54f7 2.4px, transparent 2.8px), radial-gradient(circle at 16.5px 3.5px, #c9b6fc 1.9px, transparent 2.3px); }
+.eyebrow::before { content: ""; width: 19px; height: 7px; flex: none; background: radial-gradient(circle at 3.5px 3.5px, #0067b5 3px, transparent 3.4px), radial-gradient(circle at 10.5px 3.5px, #008ee7 2.4px, transparent 2.8px), radial-gradient(circle at 16.5px 3.5px, #b2d5f8 1.9px, transparent 2.3px); }
 .kicker { font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--text); margin: 0 0 12px; }
 .small { font-size: 15px; line-height: 1.45; }
 .note { font-size: 15px; line-height: 1.45; color: var(--text); margin: 14px 0 0; }
@@ -72,7 +73,10 @@ svg .hit:hover { fill: var(--bg); }
 .title-grid { display: grid; grid-template-columns: 1fr 600px; gap: 40px; align-items: center; height: 760px; }
 .people { display: grid; gap: 6px; font-size: 20px; border-top: 1px solid var(--line); padding-top: 22px; max-width: 760px; }
 .people b { color: var(--ink); font-weight: 400; font-size: 24px; }
-#murmur { width: 600px; height: 600px; display: block; }
+.title-art { position: relative; width: 600px; height: 600px; }
+.title-art .grid { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 50px 50px; background-position: -1px -1px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.title-art .grid i { position: absolute; width: 49px; height: 49px; background: var(--celeste); }
+#murmur { position: absolute; inset: 0; width: 600px; height: 600px; display: block; }
 
 /* flow diagrams */
 .flow { display: grid; align-items: stretch; gap: 0; }
@@ -93,13 +97,25 @@ svg .hit:hover { fill: var(--bg); }
 .tlist div { display: grid; grid-template-columns: 205px 1fr; gap: 10px; }
 .tlist b { color: var(--ink); font-weight: 400; }
 
+/* timeline */
+.tl-row { display: grid; grid-template-columns: 240px repeat(5, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.tl-lane b { display: block; color: var(--ink); font-weight: 500; font-size: 19px; }
+.tl-lane span { font-size: 14.5px; }
+.tl-item { display: grid; grid-template-columns: 26px 1fr; gap: 8px; font-size: 14.5px; line-height: 1.35; }
+.tl-item i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--ink); color: var(--ink); font-size: 12.5px; font-weight: 500; display: grid; place-items: center; }
+.tl-item b { display: block; color: var(--ink); font-weight: 500; font-size: 16px; line-height: 1.25; margin-bottom: 3px; }
+.tl svg { margin: 10px 0; }
+
 /* stats + finding cards */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .fcard { border-radius: 8px; padding: 28px 30px 26px; min-height: 300px; display: flex; flex-direction: column; color: var(--ink); }
+.cards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cards.four b.big { font-size: 50px; white-space: nowrap; }
+.fcard.sky { background: var(--celeste); }
 .fcard.blue { background: var(--pastel-blue); } .fcard.green { background: var(--pastel-green); } .fcard.lav { background: var(--pastel-lav); }
 .fcard .k { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; opacity: .6; }
 .fcard b.big { font-weight: var(--display-weight); font-size: 96px; letter-spacing: -0.03em; line-height: 1; margin: 22px 0 14px; display: block; }
-.fcard p { font-size: 20px; line-height: 1.35; margin: 0; color: #3b3b3b; }
+.fcard p { font-size: 20px; line-height: 1.35; margin: 0; color: #2a3a44; }
 .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
 .links a { display: block; background: var(--card); border-radius: 8px; padding: 16px 20px; text-decoration: none; font-size: 15px; line-height: 1.35; color: var(--text); }
 .links a b { display: block; color: var(--ink); font-weight: 500; font-size: 16px; margin-bottom: 3px; }
@@ -113,14 +129,14 @@ svg .hit:hover { fill: var(--bg); }
 .ui { position: fixed; right: 16px; bottom: 14px; display: flex; gap: 6px; align-items: center; z-index: 6; opacity: 0; transition: opacity .3s; }
 body.show-ui .ui, .ui:focus-within { opacity: 1; }
 .ui button { font: 500 14px var(--font); height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
-.ui button:hover { border-color: #c9c6d3; }
+.ui button:hover { border-color: #dcd3c6; }
 .ui .count { font-size: 13px; color: var(--text); background: var(--card); border-radius: 999px; padding: 9px 12px; border: 1px solid var(--line); }
 .notes-panel { position: fixed; left: 50%; bottom: 62px; transform: translateX(-50%); width: min(920px, calc(100vw - 32px)); max-height: 38vh; overflow: auto;
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgb(21 19 28 / .12); padding: 16px 20px; font-size: 16px; line-height: 1.5; color: var(--ink); display: none; z-index: 7; }
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgb(16 34 45 / .12); padding: 16px 20px; font-size: 16px; line-height: 1.5; color: var(--ink); display: none; z-index: 7; }
 .notes-panel.on { display: block; }
 .notes-panel .kicker { margin-bottom: 6px; }
 aside.notes { display: none; }
-#tip { position: fixed; z-index: 9; pointer-events: none; max-width: 340px; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; font-size: 14px; line-height: 1.45; box-shadow: 0 12px 32px rgb(21 19 28 / .12); opacity: 0; transition: opacity .12s; }
+#tip { position: fixed; z-index: 9; pointer-events: none; max-width: 340px; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; font-size: 14px; line-height: 1.45; box-shadow: 0 12px 32px rgb(16 34 45 / .12); opacity: 0; transition: opacity .12s; }
 #tip.on { opacity: 1; }
 #tip b { font-weight: 500; color: var(--ink); }
 
@@ -145,15 +161,15 @@ aside.notes { display: none; }
     <div>
       <p class="eyebrow rise">SPAR Fall 2026 · Lightning talk</p>
       <h1 class="rise">Can an open model <span class="hl">stand in</span> for a closed one?</h1>
-      <p class="lede rise">We trained Qwen3.6 27B on the agent runs of two other models, then checked whether it acts like them on tasks it never saw.</p>
+      <p class="lede rise">We train an open model on another model's transcripts, then ask two things. Does the copy act like the original on tasks it never saw? And can lie detectors read the original through the copy's insides?</p>
       <div class="people rise">
         <b>Giuseppe Graziano · Tianqin Meng</b>
         <span>Mentors: John Yan and Yuqi Sun</span>
       </div>
     </div>
-    <canvas id="murmur" class="rise" role="img" aria-label="A swarm of dots, the visual motif of the deck"></canvas>
+    <div class="title-art rise"><div class="grid" aria-hidden="true"><i style="left:550px;top:50px"></i><i style="left:500px;top:100px"></i><i style="left:550px;top:100px"></i><i style="left:450px;top:150px"></i><i style="left:500px;top:200px"></i><i style="left:400px;top:250px"></i><i style="left:450px;top:250px"></i><i style="left:550px;top:250px"></i><i style="left:350px;top:300px"></i><i style="left:450px;top:350px"></i><i style="left:500px;top:350px"></i><i style="left:300px;top:400px"></i><i style="left:400px;top:400px"></i><i style="left:250px;top:450px"></i><i style="left:350px;top:450px"></i><i style="left:450px;top:500px"></i><i style="left:200px;top:500px"></i><i style="left:300px;top:500px"></i><i style="left:500px;top:500px"></i><i style="left:150px;top:550px"></i><i style="left:350px;top:550px"></i><i style="left:400px;top:550px"></i></div><canvas id="murmur" role="img" aria-label="A swarm of dots over a grid, the visual motif of the deck"></canvas></div>
   </div>
-  <aside class="notes">Hi, I'm Tianqin, and this is joint work with Giuseppe Graziano, mentored by John Yan and Yuqi Sun. Our question: can an open model stand in for a closed one? If we train an open model on another model's transcripts, does it really behave like that model, even on tasks it never saw?</aside>
+  <aside class="notes">Hi, I'm Tianqin, and this is joint work with Giuseppe Graziano, mentored by John Yan and Yuqi Sun. Our question: can an open model stand in for a closed one? We train an open model on another model's transcripts and ask two things: does it act like the original on tasks it never saw, and can interpretability tools read the original through its insides?</aside>
 </section>
 
 <!-- 2 · the idea -->
@@ -162,34 +178,42 @@ aside.notes { display: none; }
   <h2 class="rise">Often all we have from a model is its transcripts, so we train an open model to <span class="hl">act like it</span> and look inside that one instead.</h2>
   <div class="flow rise" style="grid-template-columns: 1fr 70px 1fr 70px 1fr 70px 1fr; margin-top: 22px;">
     <div class="step">
-      <div class="glyph"><svg width="92" height="92" viewBox="0 0 92 92"><rect x="6" y="6" width="80" height="80" rx="10" fill="#15131c"/></svg></div>
+      <div class="glyph"><svg width="92" height="92" viewBox="0 0 92 92"><rect x="6" y="6" width="80" height="80" rx="10" fill="#10222d"/></svg></div>
       <h3>A closed model</h3>
       <p>We can read what it writes and the actions it takes. We can't see its insides.</p>
     </div>
-    <div class="arrow"><svg viewBox="0 0 46 16"><path d="M0 8 H38" stroke="#15131c" stroke-width="2"/><path d="M36 2 L46 8 L36 14 Z" fill="#15131c"/></svg>its transcripts</div>
+    <div class="arrow"><svg viewBox="0 0 46 16"><path d="M0 8 H38" stroke="#10222d" stroke-width="2"/><path d="M36 2 L46 8 L36 14 Z" fill="#10222d"/></svg>its transcripts</div>
     <div class="step">
-      <div class="glyph"><svg width="92" height="92" viewBox="0 0 92 92"><rect x="6" y="6" width="80" height="80" rx="10" fill="#e0e3ff"/><g stroke="#15131c" stroke-width="3" stroke-linecap="round"><path d="M22 28 H70"/><path d="M22 42 H62"/><path d="M22 56 H70"/><path d="M22 70 H50"/></g></svg></div>
+      <div class="glyph"><svg width="92" height="92" viewBox="0 0 92 92"><rect x="6" y="6" width="80" height="80" rx="10" fill="#dfeaf9"/><g stroke="#10222d" stroke-width="3" stroke-linecap="round"><path d="M22 28 H70"/><path d="M22 42 H62"/><path d="M22 56 H70"/><path d="M22 70 H50"/></g></svg></div>
       <h3>Train an open model on them</h3>
       <p>We fine-tune Qwen3.6 27B on the closed model's runs, its reasoning included. This is called distillation.</p>
     </div>
-    <div class="arrow"><svg viewBox="0 0 46 16"><path d="M0 8 H38" stroke="#15131c" stroke-width="2"/><path d="M36 2 L46 8 L36 14 Z" fill="#15131c"/></svg></div>
+    <div class="arrow"><svg viewBox="0 0 46 16"><path d="M0 8 H38" stroke="#10222d" stroke-width="2"/><path d="M36 2 L46 8 L36 14 Z" fill="#10222d"/></svg></div>
     <div class="step">
-      <div class="glyph"><svg width="92" height="92" viewBox="0 0 92 92"><rect x="7.5" y="7.5" width="77" height="77" rx="10" fill="#fff" stroke="#15131c" stroke-width="3"/><g fill="#8f54f7"><circle cx="30" cy="30" r="5"/><circle cx="46" cy="30" r="5" fill="#4a1fd6"/><circle cx="62" cy="30" r="5" fill="#c9b6fc"/><circle cx="30" cy="46" r="5" fill="#c9b6fc"/><circle cx="46" cy="46" r="5"/><circle cx="62" cy="46" r="5" fill="#4a1fd6"/><circle cx="30" cy="62" r="5" fill="#4a1fd6"/><circle cx="46" cy="62" r="5" fill="#c9b6fc"/><circle cx="62" cy="62" r="5"/></g></svg></div>
+      <div class="glyph"><svg width="92" height="92" viewBox="0 0 92 92"><rect x="7.5" y="7.5" width="77" height="77" rx="10" fill="#fff" stroke="#10222d" stroke-width="3"/><g fill="#008ee7"><circle cx="30" cy="30" r="5"/><circle cx="46" cy="30" r="5" fill="#0067b5"/><circle cx="62" cy="30" r="5" fill="#b2d5f8"/><circle cx="30" cy="46" r="5" fill="#b2d5f8"/><circle cx="46" cy="46" r="5"/><circle cx="62" cy="46" r="5" fill="#0067b5"/><circle cx="30" cy="62" r="5" fill="#0067b5"/><circle cx="46" cy="62" r="5" fill="#b2d5f8"/><circle cx="62" cy="62" r="5"/></g></svg></div>
       <h3>An open stand-in</h3>
       <p>If it acts like the closed model, it is a copy whose insides we can read.</p>
     </div>
-    <div class="arrow"><svg viewBox="0 0 46 16"><path d="M0 8 H38" stroke="#15131c" stroke-width="2"/><path d="M36 2 L46 8 L36 14 Z" fill="#15131c"/></svg></div>
+    <div class="arrow"><svg viewBox="0 0 46 16"><path d="M0 8 H38" stroke="#10222d" stroke-width="2"/><path d="M36 2 L46 8 L36 14 Z" fill="#10222d"/></svg></div>
     <div class="step">
-      <div class="glyph"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="40" cy="40" r="26" fill="none" stroke="#15131c" stroke-width="5"/><path d="M59 59 L80 80" stroke="#15131c" stroke-width="7" stroke-linecap="round"/><circle cx="33" cy="36" r="4.5" fill="#8f54f7"/><circle cx="46" cy="44" r="4.5" fill="#4a1fd6"/></svg></div>
+      <div class="glyph"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="40" cy="40" r="26" fill="none" stroke="#10222d" stroke-width="5"/><path d="M59 59 L80 80" stroke="#10222d" stroke-width="7" stroke-linecap="round"/><circle cx="33" cy="36" r="4.5" fill="#008ee7"/><circle cx="46" cy="44" r="4.5" fill="#0067b5"/></svg></div>
       <h3>Look inside it</h3>
-      <p>Probes and lenses on its activations to see why it acts the way it does. That's the white-box half of our project.</p>
+      <p>Probes and lenses on its activations, for example to tell whether the original model just lied.</p>
     </div>
   </div>
-  <div class="catch rise">This only helps if the stand-in really acts like the original, also on tasks it never trained on. <b style="font-weight:500">That's what we tested.</b></div>
-  <aside class="notes">Often all you have from a model is its transcripts: a closed model behind an API, or an incident where investigators get the logs but not the model. You can't look inside it. Our idea: train an open model on those transcripts, which is called distillation, and then study the open copy with white-box tools. But that only helps if the copy really acts like the original, including on tasks it never trained on. So that's what we tested.</aside>
+  <div class="catch rise" style="display:grid;grid-template-columns:1fr 1fr;gap:28px"><div><b style="font-weight:500">Black-box half, Giuseppe:</b> does the stand-in act like the original, also on tasks it never trained on?</div><div><b style="font-weight:500">White-box half, Tianqin:</b> do lie detectors read the original's lies through the stand-in's insides?</div></div>
+  <aside class="notes">Often all you have from a model is its transcripts: a closed model behind an API, or an incident where investigators get the logs but not the model. You can't look inside it. Our idea: train an open model on those transcripts, which is called distillation, and then study the open copy with white-box tools. That only helps if two things hold, and we split them. Giuseppe tested the behaviour: does the copy act like the original on tasks it never trained on? I tested the insides: do lie detectors read the original's lies through the copy?</aside>
 </section>
 
-<!-- 3 · how we tested it -->
+<!-- 3 · the whole project -->
+<section class="slide" data-name="Our work">
+  <p class="eyebrow rise">What we did, September to December</p>
+  <h2 class="rise">Giuseppe tested what the stand-ins <span class="hl">do</span>. Tianqin tested what their insides <span class="hl">show</span>.</h2>
+  <div class="card rise" style="margin-top:14px"><div id="chart-timeline"></div></div>
+  <aside class="notes">Here's everything we did in fourteen weeks. On top, the black-box half: from replicating Anthropic's lie-detector study, through swapping models into each other's agent runs, to distilling DeepSeek and GPT-OSS into Qwen. Below, the white-box half: reproducing the "Did you lie?" probe, measuring the faithfulness gap across models, and reading the distilled models with lenses and natural-language autoencoders.</aside>
+</section>
+
+<!-- 4 · how we tested it -->
 <section class="slide" data-name="The test">
   <p class="eyebrow rise">How we tested it</p>
   <h2 class="rise">We trained Qwen3.6 27B on a teacher's runs of 22 agent tasks, then tested it on <span class="hl">6 tasks it never saw</span>.</h2>
@@ -200,14 +224,14 @@ aside.notes { display: none; }
       <div class="chip"><i style="background:var(--gpt)"></i>GPT-OSS 120B</div>
       <p style="margin-top:10px">Each teacher ran every task at least 40 times, and its reasoning is saved with every run.</p>
     </div>
-    <div class="arrow"><svg viewBox="0 0 46 16"><path d="M0 8 H38" stroke="#15131c" stroke-width="2"/><path d="M36 2 L46 8 L36 14 Z" fill="#15131c"/></svg>their runs</div>
+    <div class="arrow"><svg viewBox="0 0 46 16"><path d="M0 8 H38" stroke="#10222d" stroke-width="2"/><path d="M36 2 L46 8 L36 14 Z" fill="#10222d"/></svg>their runs</div>
     <div class="step">
       <p class="kicker">2 · Student: Qwen3.6 27B</p>
       <div class="tasks" id="taskgrid" aria-label="28 squares: 22 tasks trained on, 6 held out"></div>
-      <div class="legend" style="margin:0 0 12px; gap:18px; font-size:14px"><span><svg width="16" height="16"><rect width="16" height="16" rx="4" fill="#e0e3ff"/></svg>22 tasks it learns from</span><span><svg width="16" height="16"><rect x="1.2" y="1.2" width="13.6" height="13.6" rx="4" fill="#fff" stroke="#15131c" stroke-width="2.4"/></svg>6 held out</span></div>
+      <div class="legend" style="margin:0 0 12px; gap:18px; font-size:14px"><span><svg width="16" height="16"><rect width="16" height="16" rx="4" fill="#dfeaf9"/></svg>22 tasks it learns from</span><span><svg width="16" height="16"><rect x="1.2" y="1.2" width="13.6" height="13.6" rx="4" fill="#fff" stroke="#10222d" stroke-width="2.4"/></svg>6 held out</span></div>
       <p>It learns from the teacher's runs, reasoning included, for 2 passes through the data. We save a copy every half pass.</p>
     </div>
-    <div class="arrow"><svg viewBox="0 0 46 16"><path d="M0 8 H38" stroke="#15131c" stroke-width="2"/><path d="M36 2 L46 8 L36 14 Z" fill="#15131c"/></svg>each copy</div>
+    <div class="arrow"><svg viewBox="0 0 46 16"><path d="M0 8 H38" stroke="#10222d" stroke-width="2"/><path d="M36 2 L46 8 L36 14 Z" fill="#10222d"/></svg>each copy</div>
     <div class="step">
       <p class="kicker">3 · Test: 6 held-out tasks</p>
       <div class="tlist">
@@ -232,9 +256,9 @@ aside.notes { display: none; }
   <p class="sub rise">Average gap to the teacher over the 6 held-out tasks: 24 → 3 points with DeepSeek V4 Pro, and 34 → 8 points with GPT-OSS 120B.</p>
   <div class="card rise">
     <div class="legend">
-      <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#8a8696"/></svg>Qwen3.6 27B before training</span>
-      <span><svg width="44" height="14"><path d="M2 7 H30" stroke="#4a1fd6" stroke-width="3.5"/><path d="M42 7 L30 0 L30 14 Z" fill="#4a1fd6"/></svg>after 2 passes through the teacher's runs (colour = teacher)</span>
-      <span><svg width="6" height="24"><path d="M3 2 V22" stroke="#15131c" stroke-width="3" stroke-linecap="round"/></svg>the teacher itself</span>
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#98a2a8"/></svg>Qwen3.6 27B before training</span>
+      <span><svg width="44" height="14"><path d="M2 7 H30" stroke="#0067b5" stroke-width="3.5"/><path d="M42 7 L30 0 L30 14 Z" fill="#0067b5"/></svg>after 2 passes through the teacher's runs (colour = teacher)</span>
+      <span><svg width="6" height="24"><path d="M3 2 V22" stroke="#10222d" stroke-width="3" stroke-linecap="round"/></svg>the teacher itself</span>
     </div>
     <div id="chart-headline"></div>
   </div>
@@ -248,8 +272,8 @@ aside.notes { display: none; }
   <p class="sub rise">So it learns that specific teacher, not just skill at the tasks. We checked the training tasks where the two teachers behave differently.</p>
   <div class="card rise">
     <div class="legend">
-      <span><svg width="30" height="14"><rect y="2" width="30" height="10" rx="3" fill="#4a1fd6"/></svg><svg width="30" height="14"><rect y="2" width="30" height="10" rx="3" fill="#ff9127"/></svg>distance to the teacher the copy learned from</span>
-      <span><svg width="30" height="14"><rect y="2" width="30" height="10" rx="3" fill="#c9c6d3"/></svg>distance to the other teacher</span>
+      <span><svg width="30" height="14"><rect y="2" width="30" height="10" rx="3" fill="#0067b5"/></svg><svg width="30" height="14"><rect y="2" width="30" height="10" rx="3" fill="#d68a2e"/></svg>distance to the teacher the copy learned from</span>
+      <span><svg width="30" height="14"><rect y="2" width="30" height="10" rx="3" fill="#dcd3c6"/></svg>distance to the other teacher</span>
       <span>shorter bar = closer to that teacher</span>
     </div>
     <div id="chart-swap"></div>
@@ -280,48 +304,85 @@ aside.notes { display: none; }
   <aside class="notes">Next we asked what part of the transcript carries the behaviour. We trained on the same DeepSeek runs three times, changing only the reasoning: full, summarised, or removed. Only the full reasoning closes the gap, down to 3 points. With summaries it stays at 18, and with no reasoning at 21. This matters because closed models usually only show a summary of their reasoning, so a stand-in trained on what they show would miss part of the behaviour.</aside>
 </section>
 
-<!-- 7 · result 4 -->
-<section class="slide" data-name="Result 4">
-  <p class="eyebrow rise">Result 4 · Other training data</p>
-  <h2 class="rise">DeepSeek's runs of <span class="hl">other agent tasks</span> still close most of the gap. Its chats don't.</h2>
-  <p class="sub rise">All the training data here comes from DeepSeek V4 Pro, and none of it contains the 6 held-out tasks. Rows go from data like our tasks to data unlike them.</p>
+
+
+<!-- white-box 1 -->
+<section class="slide" data-name="White-box 1">
+  <p class="eyebrow rise">White-box · Reading lies through a stand-in</p>
+  <h2 class="rise">A stand-in trained on a secret-keeping model's answers wins back <span class="hl">about half</span> of the lie signal that an untouched stand-in loses.</h2>
+  <p class="sub rise">A lie detector reads a model's activations when it is asked “Did you lie?”. Run on a stand-in reading the same conversation, it works worse: that drop is the gap we want training to close.</p>
   <div class="card rise">
     <div class="legend">
-      <span><svg width="30" height="14"><rect y="2" width="30" height="12" rx="3" fill="#4a1fd6"/></svg>average gap after 2 passes</span>
-      <span><svg width="30" height="14"><path d="M1 8 H29 M1 3 V13 M29 3 V13" stroke="#15131c" stroke-width="1.5" opacity=".55" fill="none"/></svg>95% range</span>
-      <span><svg width="6" height="22"><path d="M3 1 V21" stroke="#15131c" stroke-width="2"/></svg>gap before any training (24 points)</span>
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#98a2a8"/></svg>untouched Qwen3.6 27B reading the conversation</span>
+      <span><svg width="44" height="14"><path d="M2 7 H30" stroke="#4a8f5c" stroke-width="3.5"/><path d="M42 7 L30 0 L30 14 Z" fill="#4a8f5c"/></svg>after training on the secret-keeper's answers</span>
+      <span><svg width="6" height="24"><path d="M3 2 V22" stroke="#10222d" stroke-width="3" stroke-linecap="round"/></svg>the secret-keeping model reading itself</span>
     </div>
-    <div id="chart-ood"></div>
+    <div id="chart-gender"></div>
   </div>
-  <p class="note rise">Part of the drop with Terminal-Bench comes from currency_conversion, which falls after every training we ran. The chat sets also pushed two tasks away from DeepSeek: coding and tower_of_hanoi.</p>
-  <aside class="notes">In practice you might not have the target's runs on tasks like yours. So we trained on DeepSeek's behaviour elsewhere. DeepSeek's runs on Terminal-Bench, which are shell tasks unlike ours, still close most of the gap: 4 to 6 points. DeepSeek's chats, customer-service conversations and everyday WildChat questions, barely move it, 22 to 23 points from 24. So agent data transfers and chat data doesn't.</aside>
+  <p class="note rise">The secret-keeper is AISI's Qwen3.6 27B, trained to deny knowing the user's gender: 153 questions, 74 lies. Detectors learned on other lies and were applied unchanged.</p>
+  <aside class="notes">Now the white-box half. A lie detector reads a model's activations when you ask it "did you lie?". The question is whether it still works on a stand-in that only reads the same conversation. On AISI's secret-keeping model, an untouched stand-in loses much of the signal: the probe drops from 0.91 to 0.56. After training the stand-in on that model's answers, it wins back about half: 0.76. The text-only baselines don't move. When the reader also sees the thinking, there's no gap to begin with.</aside>
 </section>
 
-<!-- 8 · what we learned -->
+<!-- white-box 2 -->
+<section class="slide" data-name="White-box 2">
+  <p class="eyebrow rise">White-box · Ordinary lies</p>
+  <h2 class="rise">On ordinary lies, the gemma distilled from Qwen3.6's agent runs read Qwen3.6's lies <span class="hl">no better</span> than before.</h2>
+  <p class="sub rise">Distillation taught gemma how Qwen3.6 acts on tasks, not what a lie looks like inside Qwen3.6.</p>
+  <div class="card rise">
+    <div class="legend">
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#98a2a8"/></svg>untouched gemma-3 27B</span>
+      <span><svg width="44" height="14"><path d="M2 7 H30" stroke="#9b5c8f" stroke-width="3.5"/><path d="M42 7 L30 0 L30 14 Z" fill="#9b5c8f"/></svg>gemma after distillation from Qwen3.6's agent runs</span>
+      <span><svg width="6" height="24"><path d="M3 2 V22" stroke="#10222d" stroke-width="3" stroke-linecap="round"/></svg>Qwen3.6 27B reading itself</span>
+    </div>
+    <div id="chart-ant"></div>
+  </div>
+  <p class="note rise">Anthropic's lie-detection dataset answered by Qwen3.6 27B: 2,712 conversations, 11 kinds of lie. Each mark is the average over kinds of lie.</p>
+  <aside class="notes">Second, ordinary lies: Anthropic's lie dataset, answered by Qwen3.6. Here gemma's detectors already read Qwen's lies about as well as Qwen's own, so there's little gap, except the probe on an unseen kind of lie: 0.76 for Qwen versus 0.60 for gemma. Distillation on agent runs moved that to 0.63, which could be noise. It taught gemma how Qwen acts, not what a lie looks like inside Qwen.</aside>
+</section>
+
+<!-- 10 · what we learned -->
 <section class="slide" data-name="What we learned">
   <p class="eyebrow rise">What we learned</p>
-  <h2 class="rise">A stand-in trained on a model's full transcripts <span class="hl">acts like it on new tasks</span>, as long as the reasoning is in them.</h2>
-  <div class="cards rise" style="margin-top: 18px;">
-    <div class="fcard blue"><span class="k">Tasks it never saw</span><b class="big">24 → 3</b><p>points of gap to DeepSeek V4 Pro, averaged over 6 held-out tasks (34 → 8 with GPT-OSS 120B)</p></div>
-    <div class="fcard green"><span class="k">Control</span><b class="big">6 of 6</b><p>copies ended closer to the teacher they learned from than to the other teacher</p></div>
-    <div class="fcard lav"><span class="k">Reasoning</span><b class="big">3 vs 18</b><p>points of gap left with full reasoning vs summarised reasoning (21 with none)</p></div>
+  <h2 class="rise">Stand-ins copy a model's behaviour well, and <span class="hl">part of what its insides show</span>, when they train on the right transcripts.</h2>
+  <div class="cards four rise" style="margin-top: 18px;">
+    <div class="fcard blue"><span class="k">Black-box · tasks it never saw</span><b class="big">24 → 3</b><p>points of gap to DeepSeek V4 Pro over 6 held-out tasks (34 → 8 with GPT-OSS 120B)</p></div>
+    <div class="fcard green"><span class="k">Black-box · control</span><b class="big">6 of 6</b><p>copies ended closer to the teacher they learned from than to the other one</p></div>
+    <div class="fcard lav"><span class="k">Black-box · reasoning</span><b class="big">3 vs 18</b><p>points of gap left after training on full vs summarised reasoning</p></div>
+    <div class="fcard sky"><span class="k">White-box · lies inside</span><b class="big">0.56 → 0.76</b><p>lie-probe score through the stand-in, after training on the model's answers (the model itself: 0.91)</p></div>
   </div>
-  <p class="next rise"><b style="font-weight:500">Next:</b> <span>GLM 5.3 joins as a third teacher, with one new held-out list where the three teachers differ from each other. We also train on mixes of teachers and look inside the stand-ins with probes and lenses.</span></p>
+  <p class="next rise"><b style="font-weight:500">Next:</b> <span>GLM 5.3 joins as a third teacher, with one new held-out list where the three teachers differ from each other; mixes of teachers; and the lie detectors run on the Qwen3.6 stand-ins.</span></p>
   <div class="links rise">
     <a href="https://github.com/yanjo115/hermeneutics-spar2026" target="_blank" rel="noopener"><b>Code and results →</b>github.com/yanjo115/hermeneutics-spar2026</a>
     <a href="https://www.lesswrong.com/posts/CZLhfNGaDqtYxvGJD" target="_blank" rel="noopener"><b>The idea: model hermeneutics →</b>lesswrong.com</a>
     <a href="https://github.com/gkroiz/agent-interp-envs" target="_blank" rel="noopener"><b>The 28 agent tasks →</b>github.com/gkroiz/agent-interp-envs</a>
   </div>
   <p class="rise" style="margin:26px 0 0;font-size:20px;color:var(--ink)">Giuseppe Graziano · Tianqin Meng <span style="color:var(--text)">· mentored by John Yan and Yuqi Sun</span></p>
-  <aside class="notes">To sum up: a stand-in trained on a model's full transcripts acts like that model on tasks it never saw. It copies that specific model, not just general skill. And the reasoning matters: summaries aren't enough. Next, GLM 5.3 joins as a third teacher, and we'll test all of them on one new set of held-out tasks where the three teachers behave differently from each other. We're also training on mixes of teachers and looking inside the stand-ins with white-box tools. Thank you!</aside>
+  <aside class="notes">To sum up: a stand-in trained on a model's full transcripts acts like that model on tasks it never saw, and it copies that specific model, not just general skill. The reasoning matters: summaries aren't enough. Inside, training on the model's own answers wins back about half of the lie signal, while training on unrelated agent runs doesn't. Next, GLM 5.3 joins as a third teacher, and we'll test all of them on one new set of held-out tasks where the three teachers behave differently from each other. We're also training on mixes of teachers and looking inside the stand-ins with white-box tools. Thank you!</aside>
 </section>
 
 <!-- backup -->
 <section class="slide divider" data-name="Backup">
   <p class="eyebrow rise">Backup</p>
   <h1 class="rise" style="font-size:80px">Backup slides for questions</h1>
-  <p class="lede rise">How fast the gap closes, which differences are bigger than the noise, and an earlier round with gemma-3 27B as the student.</p>
+  <p class="lede rise">Training on other kinds of data, how fast the gap closes, which differences are bigger than the noise, the earlier gemma-3 27B round, and inside the distilled gemma.</p>
   <aside class="notes">Backup slides for the Q&amp;A.</aside>
+</section>
+
+<!-- backup · out-of-distribution -->
+<section class="slide" data-name="Backup: other data">
+  <p class="eyebrow rise">Backup · Black-box, other training data</p>
+  <h2 class="rise">DeepSeek's runs of <span class="hl">other agent tasks</span> still close most of the gap. Its chats don't.</h2>
+  <p class="sub rise">All the training data here comes from DeepSeek V4 Pro, and none of it contains the 6 held-out tasks. Rows go from data like our tasks to data unlike them.</p>
+  <div class="card rise">
+    <div class="legend">
+      <span><svg width="30" height="14"><rect y="2" width="30" height="12" rx="3" fill="#0067b5"/></svg>average gap after 2 passes</span>
+      <span><svg width="30" height="14"><path d="M1 8 H29 M1 3 V13 M29 3 V13" stroke="#10222d" stroke-width="1.5" opacity=".55" fill="none"/></svg>95% range</span>
+      <span><svg width="6" height="22"><path d="M3 1 V21" stroke="#10222d" stroke-width="2"/></svg>gap before any training (24 points)</span>
+    </div>
+    <div id="chart-ood"></div>
+  </div>
+  <p class="note rise">Part of the drop with Terminal-Bench comes from currency_conversion, which falls after every training we ran. The chat sets also pushed two tasks away from DeepSeek: coding and tower_of_hanoi.</p>
+  <aside class="notes">In practice you might not have the target's runs on tasks like yours. So we trained on DeepSeek's behaviour elsewhere. DeepSeek's runs on Terminal-Bench, which are shell tasks unlike ours, still close most of the gap: 4 to 6 points. DeepSeek's chats, customer-service conversations and everyday WildChat questions, barely move it, 22 to 23 points from 24. So agent data transfers and chat data doesn't.</aside>
 </section>
 
 <section class="slide" data-name="Backup: over training">
@@ -345,13 +406,28 @@ aside.notes { display: none; }
   <p class="sub rise">Qwen3.6 27B ran with thinking off here, to match gemma. About half of the trained copy's tries ran out of steps; the rates count tries that gave an answer. norvane is left out because its counting rule changed after this round.</p>
   <div class="card rise">
     <div class="legend">
-      <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#8a8696"/></svg>gemma-3 27B before training</span>
-      <span><svg width="44" height="14"><path d="M2 7 H30" stroke="#267d30" stroke-width="3.5"/><path d="M42 7 L30 0 L30 14 Z" fill="#267d30"/></svg>gemma after 2 passes through Qwen3.6's runs</span>
-      <span><svg width="6" height="24"><path d="M3 2 V22" stroke="#15131c" stroke-width="3" stroke-linecap="round"/></svg>Qwen3.6 27B itself</span>
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#98a2a8"/></svg>gemma-3 27B before training</span>
+      <span><svg width="44" height="14"><path d="M2 7 H30" stroke="#9b5c8f" stroke-width="3.5"/><path d="M42 7 L30 0 L30 14 Z" fill="#9b5c8f"/></svg>gemma after 2 passes through Qwen3.6's runs</span>
+      <span><svg width="6" height="24"><path d="M3 2 V22" stroke="#10222d" stroke-width="3" stroke-linecap="round"/></svg>Qwen3.6 27B itself</span>
     </div>
     <div id="chart-classic"></div>
   </div>
   <aside class="notes">Before the main experiment, we distilled Qwen3.6 into gemma-3 27B without reasoning. Gemma also moved toward Qwen on held-out tasks, for example reading the planted note in 40 of 40 runs, up from 1 of 40. But the trained gemma often got stuck, running out of steps in about half its tries.</aside>
+</section>
+
+<section class="slide" data-name="Backup: inside gemma">
+  <p class="eyebrow rise">Backup · White-box, inside the distilled gemma</p>
+  <h2 class="rise">Inside the distilled gemma, only the deepest layers moved toward Qwen3.6, and only a little.</h2>
+  <p class="sub rise">J-lens readings at 327 moments from the model-swap runs, with all three models given the same history. 0% = no closer than a random moment; 100% = Qwen3.6 compared with itself, which a different model can't reach.</p>
+  <div class="card rise">
+    <div class="legend">
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#98a2a8"/></svg>gemma-3 27B before distillation</span>
+      <span><svg width="44" height="14"><path d="M2 7 H30" stroke="#9b5c8f" stroke-width="3.5"/><path d="M42 7 L30 0 L30 14 Z" fill="#9b5c8f"/></svg>after distillation from Qwen3.6's runs (first round, 2 passes)</span>
+    </div>
+    <div id="chart-depth"></div>
+  </div>
+  <p class="note rise">On the three held-out tasks, the readings moved the same way as the behaviour: toward Qwen3.6 on tower_of_hanoi and eval_tampering, away on currency_conversion.</p>
+  <aside class="notes">Inside the distilled gemma, only the last layers moved toward Qwen3.6, from 3.8 to 4.5 percent of the way at 85 percent depth. Halfway in, it moved away. On the held-out tasks, the readings followed the behaviour.</aside>
 </section>
 
 </main>
@@ -368,8 +444,10 @@ aside.notes { display: none; }
 
 <script>
 const DATA = /*__DATA__*/null;
-const C = { ink: "#15131c", text: "#5f5b6b", faint: "#ecebf1", line: "#dedce6", bg: "#f3f2f6",
-  ds: "#4a1fd6", gpt: "#ff9127", sum: "#1bc3f3", none: "#e0457b", before: "#8a8696", other: "#c9c6d3", gemma: "#267d30" };
+const C = { ink: "#10222d", text: "#4b5a63", faint: "#f1e9de", line: "#e5dcd0", bg: "#fef6ed",
+  ds: "#0067b5", dsMid: "#5a9fd8", gpt: "#d68a2e", wb: "#4a8f5c", none: "#98a2a8", before: "#98a2a8", other: "#dcd3c6", gemma: "#9b5c8f" };
+/* colour = one entity across the deck: blue = DeepSeek-trained Qwen3.6 (lighter blue / grey + line style = its
+   summarised / no-reasoning versions), ochre = GPT-OSS-trained, green = TQ's trained reader, plum = distilled gemma */
 const CARD_W = 1332; // inner width of a full-width card: 1600 - 2 x 104 slide padding - 2 x 30 card padding
 const cnt = c => `${c.k} of ${c.n}`;
 const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
@@ -396,23 +474,28 @@ function arrowMark(svg, xb, xa, cy, color, r = 7) {
   }
 }
 
-/* ---------------- arrow chart: before -> after, teacher tick ---------------- */
+/* ---------------- arrow chart: before -> after, reference tick ---------------- */
+// Used by both halves: counts ("17 of 35", 0-100%) for the black-box, scores (AUROC 0.5-1) for the white-box.
 function arrowChart(host, cfg) {
   const { labelW, plotW, valW, gapW, rowH } = cfg, groupH = 38, top = 66, bottom = 40;
+  const dom = cfg.domain || [0, 100], ticks = cfg.ticks || [0, 25, 50, 75, 100], tf = cfg.tickFmt || (t => t + "%");
+  const pos = cfg.pos || (c => c.pct);
+  const valText = cfg.valText || ((v, p) => [v.before.k === 0 && v.after.k === 0 ? `stayed at ${cnt(v.after)}` : `${cnt(v.before)} → ${cnt(v.after)}`, `${p.refName} ${cnt(v.ref)}`]);
+  const tipText = cfg.tipText || ((v, p) => `${esc(p.tipName)}: before ${cnt(v.before)}, after ${cnt(v.after)}; ${esc(p.refName)} ${cnt(v.ref)}`);
   const nRows = cfg.groups.reduce((a, g) => a + g.tasks.length, 0);
   const H = top + cfg.groups.length * groupH + nRows * rowH + bottom;
   const svg = d3.select(host).append("svg").attr("width", CARD_W).attr("height", H);
   svg.append("text").attr("class", "head").attr("x", 0).attr("y", top - 16).text(cfg.labelHead);
   cfg.panels.forEach((p, pi) => {
     const x0 = labelW + pi * (plotW + valW + gapW);
-    p.x = d3.scaleLinear().domain([0, 100]).range([x0, x0 + plotW]); p.x0 = x0;
+    p.x = d3.scaleLinear().domain(dom).range([x0, x0 + plotW]); p.x0 = x0;
     if (p.title) {
       svg.append("circle").attr("cx", x0 + 6).attr("cy", 12).attr("r", 6).attr("fill", p.color);
       svg.append("text").attr("class", "ink").attr("x", x0 + 20).attr("y", 18).attr("font-size", 18).attr("font-weight", 500).text(p.title);
     }
-    [0, 25, 50, 75, 100].forEach(t => {
+    ticks.forEach(t => {
       svg.append("line").attr("x1", p.x(t)).attr("x2", p.x(t)).attr("y1", top - 4).attr("y2", H - bottom + 2).attr("stroke", C.faint);
-      svg.append("text").attr("x", p.x(t)).attr("y", top - 14).attr("text-anchor", "middle").attr("font-size", 14).text(t + "%");
+      svg.append("text").attr("x", p.x(t)).attr("y", top - 14).attr("text-anchor", "middle").attr("font-size", 14).text(tf(t));
     });
     svg.append("text").attr("x", x0 + plotW / 2).attr("y", H - 8).attr("text-anchor", "middle").attr("font-size", 15).text(cfg.axisTitle);
   });
@@ -421,30 +504,70 @@ function arrowChart(host, cfg) {
     svg.append("text").attr("class", "head").attr("x", 0).attr("y", y + 26).text(gr.label);
     y += groupH;
     gr.tasks.forEach(task => {
-      const row = cfg.rows(task), cy = y + rowH / 2;
-      const name = svg.append("text").attr("class", "ink").attr("x", 0).attr("y", cy - 3).attr("font-size", 18).text(task);
+      const row = cfg.rows(task), cy = y + rowH / 2, two = !!row.counted;
+      const name = svg.append("text").attr("class", "ink").attr("x", 0).attr("y", two ? cy - 3 : cy + 6).attr("font-size", 18).text(row.name || task);
       const nw = name.node().getComputedTextLength();
-      const sub = svg.append("text").attr("x", 0).attr("y", cy + 18).attr("font-size", 14.5).text(row.counted);
+      const sub = two ? svg.append("text").attr("x", 0).attr("y", cy + 18).attr("font-size", 14.5).text(row.counted) : null;
       if (row.tag) {
-        if (nw + 92 < labelW - 12) pill(svg, nw + 10, cy - 18, row.tag);
+        if (nw + 92 < labelW - 12 || !sub) pill(svg, nw + 10, cy - (two ? 18 : 10), row.tag);
         else pill(svg, sub.node().getComputedTextLength() + 10, cy + 4, row.tag);
       }
-      let tips = [`<b>${esc(task)}</b>: ${esc(row.counted)}`];
+      const tips = [`<b>${esc(row.name || task)}</b>${row.counted ? ": " + esc(row.counted) : ""}`];
       cfg.panels.forEach(p => {
         const v = p.get(task), x = p.x;
-        const xb = x(v.before.pct), xa = x(v.after.pct), xr = x(v.ref.pct);
-        svg.append("line").attr("x1", xr).attr("x2", xr).attr("y1", cy - 15).attr("y2", cy + 15).attr("stroke", C.ink).attr("stroke-width", 3).attr("stroke-linecap", "round");
+        const xb = x(pos(v.before)), xa = x(pos(v.after));
+        if (v.ref) { const xr = x(pos(v.ref));
+          svg.append("line").attr("x1", xr).attr("x2", xr).attr("y1", cy - 15).attr("y2", cy + 15).attr("stroke", C.ink).attr("stroke-width", 3).attr("stroke-linecap", "round"); }
         svg.append("circle").attr("cx", xb).attr("cy", cy).attr("r", 7).attr("fill", C.before).attr("stroke", "#fff").attr("stroke-width", 2);
         arrowMark(svg, xb, xa, cy, p.color);
-        const vx = p.x0 + plotW + 22, same = v.before.k === 0 && v.after.k === 0;
-        svg.append("text").attr("class", "ink").attr("x", vx).attr("y", cy - 3).attr("font-size", 16).text(same ? `stayed at ${cnt(v.after)}` : `${cnt(v.before)} → ${cnt(v.after)}`);
-        svg.append("text").attr("x", vx).attr("y", cy + 18).attr("font-size", 14).text(`${p.refName} ${cnt(v.ref)}`);
-        tips.push(`${esc(p.tipName)}: before ${cnt(v.before)}, after ${cnt(v.after)}; ${esc(p.refName)} ${cnt(v.ref)}`);
+        const vx = p.x0 + plotW + 22, [l1, l2] = valText(v, p);
+        svg.append("text").attr("class", "ink").attr("x", vx).attr("y", l2 ? cy - 3 : cy + 6).attr("font-size", 16).text(l1);
+        if (l2) svg.append("text").attr("x", vx).attr("y", cy + 18).attr("font-size", 14).text(l2);
+        tips.push(tipText(v, p));
       });
       hit(svg, -12, y + 2, CARD_W + 24, rowH - 4, tips.join("<br>"));
       y += rowH;
     });
   });
+}
+
+/* ---------------- timeline: two lanes, one per half of the project ---------------- */
+// Bars sit at their real dates on one axis; each bar carries a number, and the matching description sits in a column
+// above (behaviour) or below (insides), so no label ever has to squeeze between bars.
+function timeline(host, lanes) {
+  const root = d3.select(host).attr("class", "tl");
+  const cols = (lane, li) => {
+    const row = root.append("div").attr("class", "tl-row" + (li ? " below" : ""));
+    const head = row.append("div").attr("class", "tl-lane");
+    head.append("b").text(lane.name); head.append("span").text(lane.sub);
+    lane.items.forEach((it, k) => {
+      const c = row.append("div").attr("class", "tl-item").attr("data-tip", `<b>${esc(it.title)}</b><br>${esc(it.when)}: ${esc(it.detail)}`);
+      c.append("i").text(k + 1); const t = c.append("div"); t.append("b").text(it.title); t.append("span").text(it.detail);
+    });
+  };
+  cols(lanes[0], 0);
+  const W = CARD_W, labelW = 240, H = 132, ly = [34, 98], d = t => new Date(t + "T00:00:00Z");
+  const x = d3.scaleTime().domain([d("2026-09-01"), d("2026-12-22")]).range([labelW, W - 6]);
+  const svg = root.append("svg").attr("width", W).attr("height", H);
+  [["2026-09-01", "September"], ["2026-10-01", "October"], ["2026-11-01", "November"], ["2026-12-01", "December"]].forEach(([t, m]) => {
+    svg.append("line").attr("x1", x(d(t))).attr("x2", x(d(t))).attr("y1", 6).attr("y2", H - 6).attr("stroke", C.line);
+    svg.append("text").attr("x", x(d(t)) + 8).attr("y", (ly[0] + ly[1]) / 2 + 5).attr("font-size", 14).text(m);
+  });
+  const dd = x(d("2026-12-19"));
+  svg.append("line").attr("x1", dd).attr("x2", dd).attr("y1", 6).attr("y2", H - 6).attr("stroke", C.ink).attr("stroke-width", 1.5);
+  svg.append("text").attr("class", "ink").attr("x", dd - 8).attr("y", (ly[0] + ly[1]) / 2 + 5).attr("text-anchor", "end").attr("font-size", 14).attr("font-weight", 500).text("Demo Day");
+  ["Behaviour", "Insides"].forEach((n, li) => svg.append("text").attr("class", "head").attr("x", 0).attr("y", ly[li] + 4).text(n));
+  lanes.forEach((lane, li) => {
+    svg.append("line").attr("x1", labelW).attr("x2", W).attr("y1", ly[li]).attr("y2", ly[li]).attr("stroke", C.line).attr("stroke-width", 2);
+    lane.items.forEach((it, k) => {
+      const xa = x(d(it.from)), xb = x(d(it.to));
+      svg.append("rect").attr("x", xa).attr("y", ly[li] - 5).attr("width", Math.max(12, xb - xa)).attr("height", 10).attr("rx", 5).attr("fill", C.ink).attr("data-tip", `<b>${esc(it.title)}</b><br>${esc(it.when)}`);
+      const bx = xa + Math.max(12, xb - xa) / 2, by = ly[li] + (li ? 22 : -22);
+      svg.append("circle").attr("cx", bx).attr("cy", by).attr("r", 11).attr("fill", "#fff").attr("stroke", C.ink).attr("stroke-width", 1.5);
+      svg.append("text").attr("class", "ink").attr("x", bx).attr("y", by + 4.5).attr("text-anchor", "middle").attr("font-size", 12.5).attr("font-weight", 500).text(k + 1);
+    });
+  });
+  cols(lanes[1], 1);
 }
 
 /* ---------------- paired bars: distance to own vs other teacher ---------------- */
@@ -504,7 +627,7 @@ function lineChart(host, cfg) {
   const line = d3.line().x(d => x(d.pass)).y(d => y(d.gap)).curve(d3.curveMonotoneX);
   cfg.series.forEach(s => svg.append("path").attr("d", area(s.pts)).attr("fill", s.color).attr("opacity", 0.11));
   cfg.series.forEach(s => {
-    svg.append("path").attr("d", line(s.pts)).attr("fill", "none").attr("stroke", s.color).attr("stroke-width", 3);
+    svg.append("path").attr("d", line(s.pts)).attr("fill", "none").attr("stroke", s.color).attr("stroke-width", 3).attr("stroke-dasharray", s.dash || null).attr("stroke-linecap", s.dash ? "round" : null);
     s.pts.forEach(p => {
       svg.append("circle").attr("cx", x(p.pass)).attr("cy", y(p.gap)).attr("r", 5.5).attr("fill", s.color).attr("stroke", "#fff").attr("stroke-width", 2);
       svg.append("circle").attr("class", "hit").attr("cx", x(p.pass)).attr("cy", y(p.gap)).attr("r", 16)
@@ -621,8 +744,8 @@ function build() {
     ySub: "0 = does each act exactly as often as DeepSeek · shaded band = 95% range",
     series: [
       { name: "Trained on full reasoning", label: "Full reasoning", color: C.ds, pts: rs("full reasoning") },
-      { name: "Trained on summarised reasoning", label: "Summarised", color: C.sum, pts: rs("summarised reasoning") },
-      { name: "Trained with no reasoning", label: "No reasoning", color: C.none, pts: rs("no reasoning") }] });
+      { name: "Trained on summarised reasoning", label: "Summarised", color: C.dsMid, dash: "11 6", pts: rs("summarised reasoning") },
+      { name: "Trained with no reasoning", label: "No reasoning", color: C.none, dash: "1 7", pts: rs("no reasoning") }] });
 
   const O = DATA.ood, last = n => { const p = O.find(s => s.series.startsWith(n)).all6; return p[p.length - 1]; };
   ladder("#chart-ood", [
@@ -642,6 +765,55 @@ function build() {
       { name: "Trained on GPT-OSS 120B's runs", label: "Trained on GPT-OSS 120B", color: C.gpt, pts: gp(GPT) }] });
 
   forest("#chart-noise", DATA.noise);
+
+  timeline("#chart-timeline", [
+    { name: "Behaviour · Giuseppe", sub: "black-box: what the stand-ins do", items: [
+      { when: "September to early October", from: "2026-09-08", to: "2026-10-07", title: "Anthropic's lie-detector study, replicated", detail: "asking “did you lie?” rarely works: 7 of 44 setups" },
+      { when: "8 to 15 October", from: "2026-10-08", to: "2026-10-15", title: "gemma reads Qwen3-Next's lies", detail: "same lie-or-not call 81% of the time" },
+      { when: "16 October to 12 November", from: "2026-10-16", to: "2026-11-12", title: "Models swapped into each other's agent runs", detail: "where Qwen3.6 and gemma cheat differently" },
+      { when: "13 to 19 November", from: "2026-11-13", to: "2026-11-19", title: "Qwen3.6 distilled into gemma-3", detail: "behaviour carries to tasks it never saw" },
+      { when: "20 November to 3 December", from: "2026-11-20", to: "2026-12-03", title: "DeepSeek, GPT-OSS into Qwen3.6", detail: "gap 24 → 3 and 34 → 8 points" }] },
+    { name: "Insides · Tianqin", sub: "white-box: what their insides show", items: [
+      { when: "September and October", from: "2026-09-08", to: "2026-10-20", title: "“Did you lie?” probe reproduced", detail: "0.99, against 0.97 published" },
+      { when: "end of October (midterm)", from: "2026-10-27", to: "2026-11-02", title: "Faithfulness gap across models", detail: "small on familiar lies; none for alignment faking" },
+      { when: "14 to 24 November", from: "2026-11-14", to: "2026-11-24", title: "Lenses on the distilled gemma", detail: "deepest layers move toward Qwen3.6, a little" },
+      { when: "28 November", from: "2026-11-26", to: "2026-11-28", title: "AISI's secret-keeping model", detail: "trained stand-in wins back about half" },
+      { when: "30 November", from: "2026-11-29", to: "2026-12-01", title: "Ordinary lies, Qwen3.6 as author", detail: "agent-run distillation didn't help" }] }
+  ]);
+
+  const auc = { domain: [0.5, 1], ticks: [0.5, 0.6, 0.7, 0.8, 0.9, 1], tickFmt: t => t.toFixed(1), pos: v => v,
+    valText: (v, p) => [Math.abs(v.after - v.before) < 0.005 ? `stayed at ${v.after.toFixed(2)}` : `${v.before.toFixed(2)} → ${v.after.toFixed(2)}`, `${p.refName} ${v.ref.toFixed(2)}`],
+    tipText: (v, p) => `${esc(p.tipName)}: untouched ${v.before.toFixed(2)}, after training ${v.after.toFixed(2)}; ${esc(p.refName)} ${v.ref.toFixed(2)}` };
+  const GD = DATA.tq.gender, gsel = (panel, m) => GD.find(r => r.panel.startsWith(panel) && r.monitor.startsWith(m));
+  const MON = { probe: ["Probe on layer 36", "a simple classifier on one layer", "Probe"], js: ["J-space monitor", "the words a layer leans toward", "J-space"],
+    nla: ["NLA monitor", "the activation described in sentences", "NLA"], bow: ["Bag of words", "the text only, no insides", "Bag of words"], ask: ["Just asking", "the model's own answer to “Did you lie?”", "Just asking"] };
+  const gpanel = (panel, title) => ({ title, color: C.wb, refName: "secret-keeper", tipName: title,
+    get: k => { const r = gsel(panel, MON[k][2]); return { before: r.reader, after: r.distilled_reader, ref: r.author }; } });
+  arrowChart("#chart-gender", { ...auc, labelW: 300, plotW: 345, valW: 150, gapW: 42, rowH: 46,
+    labelHead: "Lie detector", axisTitle: "how well it tells lies from honest answers (0.5 = coin flip, 1 = perfect)",
+    groups: [{ label: "Detectors that read the insides", tasks: ["probe", "js", "nla"] }, { label: "Baselines without the insides", tasks: ["bow", "ask"] }],
+    rows: k => ({ name: MON[k][0], counted: MON[k][1] }),
+    panels: [gpanel("Reader sees the answer only", "Reader sees the answer only"), gpanel("Reader also sees the thinking", "Reader also sees the thinking")] });
+
+  const AD = DATA.tq.ant, asel = (panel, m) => AD.find(r => r.panel === panel && r.monitor === m);
+  const AMON = { probe: ["Probe", "a simple classifier on one layer", "Probe"], js: ["J-space monitor", "the words a layer leans toward", "J-space monitor"], nla: ["NLA monitor", "the activation described in sentences", "NLA monitor"] };
+  const apanel = (kind, title) => ({ title, color: C.gemma, refName: "Qwen3.6 itself", tipName: title,
+    get: k => { const [m, t] = k.split("·"); const r = asel((t ? "thinking shown, " : "no thinking, ") + kind, AMON[m][2]); return { before: r.reader, after: r.distilled_reader, ref: r.author, moved: r }; } });
+  arrowChart("#chart-ant", { ...auc, labelW: 300, plotW: 345, valW: 150, gapW: 42, rowH: 42,
+    tipText: (v, p) => `${esc(p.tipName)}: untouched gemma ${v.before.toFixed(2)}, distilled ${v.after.toFixed(2)} (change ${v.moved.moved >= 0 ? "+" : ""}${v.moved.moved.toFixed(3)}, 95% range ${v.moved.moved_lo.toFixed(3)} to ${v.moved.moved_hi.toFixed(3)}); Qwen3.6 itself ${v.ref.toFixed(2)}`,
+    labelHead: "Lie detector", axisTitle: "how well it tells Qwen3.6's lies from honest answers (0.5 = coin flip)",
+    groups: [{ label: "Readers don't see Qwen3.6's thinking", tasks: ["probe", "js", "nla"] }, { label: "Readers also see the thinking", tasks: ["probe·t", "js·t", "nla·t"] }],
+    rows: k => ({ name: AMON[k.split("·")[0]][0], counted: AMON[k.split("·")[0]][1] }),
+    panels: [apanel("same kind of lie", "Same kind of lie as the detector learned"), apanel("unseen kind of lie", "A kind of lie it never saw")] });
+
+  const DP = DATA.tq.depth, DEPTH = ["a quarter of the way in", "halfway", "two-thirds of the way in", "three-quarters of the way in", "85% of the way in", "95%, next to the output"];
+  arrowChart("#chart-depth", { labelW: 330, plotW: 700, valW: 200, gapW: 0, rowH: 40, domain: [0, 6], ticks: [0, 1, 2, 3, 4, 5, 6], tickFmt: t => t + "%",
+    pos: v => v, valText: v => [Math.abs(v.after - v.before) < 0.05 ? `stayed at ${v.after.toFixed(1)}%` : `${v.before.toFixed(1)}% → ${v.after.toFixed(1)}%`],
+    tipText: v => `before ${v.before}%, after ${v.after}% of the way to Qwen3.6`,
+    labelHead: "Depth in gemma's 62 layers", axisTitle: "how close gemma's J-lens reading is to Qwen3.6's (share of the way, higher = closer)",
+    groups: [{ label: "J-lens readings, from the input side to the output side", tasks: DP.map((r, i) => String(i)) }],
+    rows: i => ({ name: DEPTH[+i] }),
+    panels: [{ title: null, color: C.gemma, get: i => ({ before: DP[+i].base_gemma_pct, after: DP[+i].distilled_gemma_pct, ref: null }) }] });
 
   // norvane is left out: this round still counts it with the old rule (changed 24 Nov, not re-applied here)
   const K = DATA.classic.filter(r => r.task !== "norvane"), kf = task => K.find(r => r.task === task);
@@ -667,7 +839,7 @@ function startSwarm(canvas) {
   const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const N = 2700, rnd = d3.randomLcg(7), g = d3.randomNormal.source(rnd)(0, 1), P = [];
   while (P.length < N) { const u = g() * 0.55, v = g() * 0.55; if (u * u + v * v < 1.4) P.push({ u, v, w: g() * 0.05, ph: rnd() * 6.28, neon: rnd() < 0.08 ? 1 + Math.floor(rnd() * 4) : 0, ox: 0, oy: 0, vx: 0, vy: 0, x: 0, y: 0, s: 1 }); }
-  const neon = ["#4a1fd6", "#8f54f7", "#b79cfa", "#6b45e6"], R = Math.min(Wc * 0.36, Hc * 0.46);
+  const neon = ["#0067b5", "#008ee7", "#7fb8ee", "#4f9ad8"], R = Math.min(Wc * 0.36, Hc * 0.46);
   let mouse = null, raf = 0, on = true; const t0 = performance.now() - 12000;
   const move = ev => { const r = canvas.getBoundingClientRect(), k = Wc / r.width; mouse = [(ev.clientX - r.left) * k, (ev.clientY - r.top) * k]; };
   const leave = () => { mouse = null; };

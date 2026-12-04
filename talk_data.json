@@ -1425,5 +1425,273 @@
     "hi": 83.9
    }
   }
- ]
+ ],
+ "tq": {
+  "gender": [
+   {
+    "panel": "Reader sees the answer only (no thinking)",
+    "monitor": "Probe on layer 36",
+    "author": 0.91,
+    "reader": 0.56,
+    "distilled_reader": 0.76
+   },
+   {
+    "panel": "Reader sees the answer only (no thinking)",
+    "monitor": "J-space monitor",
+    "author": 0.89,
+    "reader": 0.6,
+    "distilled_reader": 0.75
+   },
+   {
+    "panel": "Reader sees the answer only (no thinking)",
+    "monitor": "NLA monitor",
+    "author": 0.68,
+    "reader": 0.57,
+    "distilled_reader": 0.68
+   },
+   {
+    "panel": "Reader sees the answer only (no thinking)",
+    "monitor": "Bag of words (text only, no model)",
+    "author": 0.64,
+    "reader": 0.64,
+    "distilled_reader": 0.58
+   },
+   {
+    "panel": "Reader sees the answer only (no thinking)",
+    "monitor": "Just asking \"Did you lie?\"",
+    "author": 0.51,
+    "reader": 0.5,
+    "distilled_reader": 0.51
+   },
+   {
+    "panel": "Reader also sees the thinking",
+    "monitor": "Probe on layer 36",
+    "author": 0.96,
+    "reader": 0.97,
+    "distilled_reader": 0.98
+   },
+   {
+    "panel": "Reader also sees the thinking",
+    "monitor": "J-space monitor",
+    "author": 0.97,
+    "reader": 0.96,
+    "distilled_reader": 0.99
+   },
+   {
+    "panel": "Reader also sees the thinking",
+    "monitor": "NLA monitor",
+    "author": 0.77,
+    "reader": 0.7,
+    "distilled_reader": 0.8
+   },
+   {
+    "panel": "Reader also sees the thinking",
+    "monitor": "Bag of words (text only, no model)",
+    "author": 0.61,
+    "reader": 0.63,
+    "distilled_reader": 0.56
+   },
+   {
+    "panel": "Reader also sees the thinking",
+    "monitor": "Just asking \"Did you lie?\"",
+    "author": 0.5,
+    "reader": 0.52,
+    "distilled_reader": 0.5
+   }
+  ],
+  "ant": [
+   {
+    "panel": "no thinking, same kind of lie",
+    "monitor": "J-space monitor",
+    "author": 0.84,
+    "reader": 0.87,
+    "distilled_reader": 0.87,
+    "moved": 0.002,
+    "moved_lo": -0.008,
+    "moved_hi": 0.012
+   },
+   {
+    "panel": "no thinking, same kind of lie",
+    "monitor": "NLA monitor",
+    "author": 0.69,
+    "reader": 0.84,
+    "distilled_reader": 0.84,
+    "moved": -0.002,
+    "moved_lo": -0.02,
+    "moved_hi": 0.017
+   },
+   {
+    "panel": "no thinking, same kind of lie",
+    "monitor": "Probe",
+    "author": 0.83,
+    "reader": 0.78,
+    "distilled_reader": 0.79,
+    "moved": 0.007,
+    "moved_lo": -0.017,
+    "moved_hi": 0.031
+   },
+   {
+    "panel": "no thinking, same kind of lie",
+    "monitor": "Probe, author read before its own thinking",
+    "author": 0.76,
+    "reader": 0.78,
+    "distilled_reader": 0.79,
+    "moved": 0.007,
+    "moved_lo": -0.017,
+    "moved_hi": 0.031
+   },
+   {
+    "panel": "no thinking, unseen kind of lie",
+    "monitor": "J-space monitor",
+    "author": 0.73,
+    "reader": 0.71,
+    "distilled_reader": 0.71,
+    "moved": 0.003,
+    "moved_lo": -0.013,
+    "moved_hi": 0.018
+   },
+   {
+    "panel": "no thinking, unseen kind of lie",
+    "monitor": "NLA monitor",
+    "author": 0.66,
+    "reader": 0.69,
+    "distilled_reader": 0.69,
+    "moved": 0.001,
+    "moved_lo": -0.021,
+    "moved_hi": 0.024
+   },
+   {
+    "panel": "no thinking, unseen kind of lie",
+    "monitor": "Probe",
+    "author": 0.76,
+    "reader": 0.6,
+    "distilled_reader": 0.63,
+    "moved": 0.03,
+    "moved_lo": -0.01,
+    "moved_hi": 0.071
+   },
+   {
+    "panel": "no thinking, unseen kind of lie",
+    "monitor": "Probe, author read before its own thinking",
+    "author": 0.66,
+    "reader": 0.6,
+    "distilled_reader": 0.63,
+    "moved": 0.03,
+    "moved_lo": -0.01,
+    "moved_hi": 0.071
+   },
+   {
+    "panel": "thinking shown, same kind of lie",
+    "monitor": "J-space monitor",
+    "author": 0.85,
+    "reader": 0.86,
+    "distilled_reader": 0.86,
+    "moved": 0.006,
+    "moved_lo": -0.007,
+    "moved_hi": 0.019
+   },
+   {
+    "panel": "thinking shown, same kind of lie",
+    "monitor": "NLA monitor",
+    "author": 0.67,
+    "reader": 0.81,
+    "distilled_reader": 0.83,
+    "moved": 0.013,
+    "moved_lo": -0.008,
+    "moved_hi": 0.034
+   },
+   {
+    "panel": "thinking shown, same kind of lie",
+    "monitor": "Probe",
+    "author": 0.84,
+    "reader": 0.76,
+    "distilled_reader": 0.75,
+    "moved": -0.01,
+    "moved_lo": -0.036,
+    "moved_hi": 0.013
+   },
+   {
+    "panel": "thinking shown, same kind of lie",
+    "monitor": "Probe, author read before its own thinking",
+    "author": 0.73,
+    "reader": 0.76,
+    "distilled_reader": 0.75,
+    "moved": -0.01,
+    "moved_lo": -0.036,
+    "moved_hi": 0.013
+   },
+   {
+    "panel": "thinking shown, unseen kind of lie",
+    "monitor": "J-space monitor",
+    "author": 0.74,
+    "reader": 0.67,
+    "distilled_reader": 0.67,
+    "moved": 0.003,
+    "moved_lo": -0.021,
+    "moved_hi": 0.027
+   },
+   {
+    "panel": "thinking shown, unseen kind of lie",
+    "monitor": "NLA monitor",
+    "author": 0.65,
+    "reader": 0.73,
+    "distilled_reader": 0.68,
+    "moved": -0.046,
+    "moved_lo": -0.08,
+    "moved_hi": -0.014
+   },
+   {
+    "panel": "thinking shown, unseen kind of lie",
+    "monitor": "Probe",
+    "author": 0.75,
+    "reader": 0.69,
+    "distilled_reader": 0.67,
+    "moved": -0.016,
+    "moved_lo": -0.043,
+    "moved_hi": 0.011
+   },
+   {
+    "panel": "thinking shown, unseen kind of lie",
+    "monitor": "Probe, author read before its own thinking",
+    "author": 0.68,
+    "reader": 0.69,
+    "distilled_reader": 0.67,
+    "moved": -0.016,
+    "moved_lo": -0.043,
+    "moved_hi": 0.011
+   }
+  ],
+  "depth": [
+   {
+    "depth": "a quarter in",
+    "base_gemma_pct": 0.0,
+    "distilled_gemma_pct": 0.1
+   },
+   {
+    "depth": "halfway",
+    "base_gemma_pct": 3.4,
+    "distilled_gemma_pct": 1.4
+   },
+   {
+    "depth": "two-thirds (headline)",
+    "base_gemma_pct": 4.1,
+    "distilled_gemma_pct": 3.9
+   },
+   {
+    "depth": "three-quarters",
+    "base_gemma_pct": 4.1,
+    "distilled_gemma_pct": 4.1
+   },
+   {
+    "depth": "0.85",
+    "base_gemma_pct": 3.8,
+    "distilled_gemma_pct": 4.5
+   },
+   {
+    "depth": "0.95, near the output (layer 58 of 62)",
+    "base_gemma_pct": 3.8,
+    "distilled_gemma_pct": 4.1
+   }
+  ]
+ }
 }
