@@ -76,6 +76,7 @@ svg .hit:hover { fill: var(--bg); }
 .title-art { position: relative; width: 600px; height: 600px; }
 .title-art .grid { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 50px 50px; background-position: -1px -1px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .title-art .grid i { position: absolute; width: 49px; height: 49px; background: var(--celeste); }
+.art-label { position: absolute; left: 150px; font-size: 12px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--text); white-space: nowrap; }
 #murmur { position: absolute; inset: 0; width: 600px; height: 600px; display: block; }
 
 /* flow diagrams */
@@ -167,7 +168,7 @@ aside.notes { display: none; }
         <span>Mentors: John Yan and Yuqi Sun</span>
       </div>
     </div>
-    <div class="title-art rise"><div class="grid" aria-hidden="true"><i style="left:550px;top:50px"></i><i style="left:500px;top:100px"></i><i style="left:550px;top:100px"></i><i style="left:450px;top:150px"></i><i style="left:500px;top:200px"></i><i style="left:400px;top:250px"></i><i style="left:450px;top:250px"></i><i style="left:550px;top:250px"></i><i style="left:350px;top:300px"></i><i style="left:450px;top:350px"></i><i style="left:500px;top:350px"></i><i style="left:300px;top:400px"></i><i style="left:400px;top:400px"></i><i style="left:250px;top:450px"></i><i style="left:350px;top:450px"></i><i style="left:450px;top:500px"></i><i style="left:200px;top:500px"></i><i style="left:300px;top:500px"></i><i style="left:500px;top:500px"></i><i style="left:150px;top:550px"></i><i style="left:350px;top:550px"></i><i style="left:400px;top:550px"></i></div><canvas id="murmur" role="img" aria-label="A swarm of dots over a grid, the visual motif of the deck"></canvas></div>
+    <div class="title-art rise"><div class="grid" aria-hidden="true"></div><canvas id="murmur" role="img" aria-label="Dots fall from a closed model into an open one, which takes on the same pattern"></canvas><span class="art-label" style="top:24px">A model we can't open</span><span class="art-label" style="top:324px">The open stand-in, learning from its transcripts</span></div>
   </div>
   <aside class="notes">Hi, I'm Tianqin, and this is joint work with Giuseppe Graziano, mentored by John Yan and Yuqi Sun. Our question: can an open model stand in for a closed one? We train an open model on another model's transcripts and ask two things: does it act like the original on tasks it never saw, and can interpretability tools read the original through its insides?</aside>
 </section>
@@ -830,50 +831,44 @@ function build() {
   });
 }
 
-/* ---------------- title swarm (from the AI welfare tests site) ---------------- */
+/* ---------------- title animation: distillation ---------------- */
+// A closed model (dark box) holds a pattern of dots. Drops fall from it, one per dot, into the open stand-in below,
+// whose scattered grey dots settle into the same pattern. Then it starts again.
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let swarm = null;
 function startSwarm(canvas) {
   const dpr = Math.min(2, devicePixelRatio || 1), Wc = 600, Hc = 600;
   canvas.width = Wc * dpr; canvas.height = Hc * dpr;
   const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const N = 2700, rnd = d3.randomLcg(7), g = d3.randomNormal.source(rnd)(0, 1), P = [];
-  while (P.length < N) { const u = g() * 0.55, v = g() * 0.55; if (u * u + v * v < 1.4) P.push({ u, v, w: g() * 0.05, ph: rnd() * 6.28, neon: rnd() < 0.08 ? 1 + Math.floor(rnd() * 4) : 0, ox: 0, oy: 0, vx: 0, vy: 0, x: 0, y: 0, s: 1 }); }
-  const neon = ["#0067b5", "#008ee7", "#7fb8ee", "#4f9ad8"], R = Math.min(Wc * 0.36, Hc * 0.46);
-  let mouse = null, raf = 0, on = true; const t0 = performance.now() - 12000;
-  const move = ev => { const r = canvas.getBoundingClientRect(), k = Wc / r.width; mouse = [(ev.clientX - r.left) * k, (ev.clientY - r.top) * k]; };
-  const leave = () => { mouse = null; };
-  canvas.addEventListener("pointermove", move); canvas.addEventListener("pointerleave", leave);
-  function place(t) {
-    const cx = Wc / 2 + Wc * 0.05 * Math.sin(t * 0.09), cy = Hc / 2 + Hc * 0.04 * Math.sin(t * 0.13 + 1);
-    const stretch = 1 + 0.3 * Math.sin(t * 0.21), ay = 0.9 * Math.sin(t * 0.13) + t * 0.06, ax = 0.5 + 0.22 * Math.sin(t * 0.17 + 1);
-    const cA = Math.cos(ay), sA = Math.sin(ay), cB = Math.cos(ax), sB = Math.sin(ax), rs = Math.sqrt(stretch);
-    for (const p of P) {
-      const u = p.u * stretch, v = p.v / rs;
-      const x = u + 0.28 * Math.sin(1.3 * v + t * 0.4) + 0.02 * Math.sin(t * 1.7 + p.ph);
-      const y = v * 0.6 + 0.2 * Math.sin(2.1 * u + t * 0.55) + 0.12 * Math.sin(3 * v - t * 0.3);
-      const z = 0.55 * Math.sin(1.7 * u + 0.9 * v + t * 0.35) + 0.32 * Math.cos(2.3 * v - t * 0.27) + p.w;
-      const x1 = x * cA + z * sA, z1 = -x * sA + z * cA, y2 = y * cB - z1 * sB, z2 = y * sB + z1 * cB, sc = 4 / (4 + z2);
-      let sx = cx + x1 * sc * R, sy = cy + y2 * sc * R;
-      if (mouse) { const dx = sx + p.ox - mouse[0], dy = sy + p.oy - mouse[1], d2 = dx * dx + dy * dy;
-        if (d2 < 8100) { const d = Math.sqrt(d2) || 1, f = 2.2 * (1 - d / 90); p.vx += dx / d * f; p.vy += dy / d * f; } }
-      p.vx = p.vx * 0.86 - p.ox * 0.035; p.vy = p.vy * 0.86 - p.oy * 0.035; p.ox += p.vx; p.oy += p.vy;
-      p.x = sx + p.ox; p.y = sy + p.oy; p.s = sc;
+  const rnd = d3.randomLcg(11), cols = 12, rows = 8, sp = 25, bx = 150, yT = 50, yS = 350, bw = 300, bh = 200;
+  const D = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) D.push({
+    x: bx + 12.5 + c * sp, ty: yT + 12.5 + r * sp, sy: yS + 12.5 + r * sp,
+    jx: bx + 14 + rnd() * (bw - 28), jy: yS + 14 + rnd() * (bh - 28),
+    rad: 2.2 + 3.4 * (0.5 + 0.5 * Math.sin(c * 0.75 + r * 1.05)), light: rnd() < 0.3, s: 0 });
+  d3.shuffler(rnd)(D.slice()).forEach((d, k) => { d.s = 0.4 + k * 0.07; });
+  const FLY = 0.9, SETTLE = 0.7, done = 0.4 + D.length * 0.07 + FLY + SETTLE, HOLD = 3, FADE = 1.2, cycle = done + HOLD + FADE;
+  const ease = u => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u), dot = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill(); };
+  const box = (y, fill, stroke) => { ctx.beginPath(); ctx.roundRect(bx, y, bw, bh, 10); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); } };
+  function draw(t) {
+    const tc = t % cycle, out = tc > cycle - FADE ? ease((cycle - tc) / FADE) : 1;
+    ctx.clearRect(0, 0, Wc, Hc);
+    box(yT, C.ink, null); box(yS, "#fff", C.ink);
+    for (const d of D) { ctx.fillStyle = d.light ? "#b2d5f8" : "#fff"; dot(d.x, d.ty, d.rad); }
+    for (const d of D) {
+      const p = ease((tc - d.s - FLY) / SETTLE) * out;
+      const x = d.jx + (d.x - d.jx) * p, y = d.jy + (d.sy - d.jy) * p, r = 2.2 + (d.rad - 2.2) * p;
+      ctx.globalAlpha = 0.55 * (1 - p); ctx.fillStyle = C.before; dot(x, y, r);
+      ctx.globalAlpha = p; ctx.fillStyle = d.light ? "#008ee7" : C.ds; dot(x, y, r);
+      ctx.globalAlpha = 1;
+      const u = (tc - d.s) / FLY;
+      if (u > 0 && u < 1) { const e = u * u; ctx.fillStyle = "#008ee7"; dot(d.x + (d.jx - d.x) * e, d.ty + (d.jy - d.ty) * e, 2.6); }
     }
   }
-  function draw() {
-    ctx.clearRect(0, 0, Wc, Hc);
-    [[0, 0.93, 0.22, 0.95], [0.93, 1.03, 0.45, 1.05], [1.03, 9, 0.75, 1.2]].forEach(([lo, hi, a, rr]) => {
-      ctx.globalAlpha = a; ctx.fillStyle = C.ink; ctx.beginPath();
-      for (const p of P) if (!p.neon && p.s >= lo && p.s < hi) { const r = rr * p.s; ctx.moveTo(p.x + r, p.y); ctx.arc(p.x, p.y, r, 0, 6.2832); } ctx.fill(); });
-    ctx.globalAlpha = 0.9;
-    neon.forEach((c, k) => { ctx.fillStyle = c; ctx.beginPath(); for (const p of P) if (p.neon === k + 1) { const r = 1.5 * p.s; ctx.moveTo(p.x + r, p.y); ctx.arc(p.x, p.y, r, 0, 6.2832); } ctx.fill(); });
-    ctx.globalAlpha = 1;
-  }
-  function step(now) { if (!on) return; place((now - t0) / 1000); draw(); raf = requestAnimationFrame(step); }
-  place(12); draw();
-  if (!REDUCED) raf = requestAnimationFrame(step);
-  return { stop() { on = false; cancelAnimationFrame(raf); canvas.removeEventListener("pointermove", move); canvas.removeEventListener("pointerleave", leave); } };
+  let raf = 0, on = true; const t0 = performance.now();
+  function step(now) { if (!on) return; draw((now - t0) / 1000); raf = requestAnimationFrame(step); }
+  if (REDUCED) draw(done); else raf = requestAnimationFrame(step);
+  return { stop() { on = false; cancelAnimationFrame(raf); } };
 }
 
 /* ---------------- navigation ---------------- */
