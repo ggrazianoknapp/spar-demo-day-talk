@@ -285,7 +285,7 @@ aside.notes { display: none; }
 <!-- 6 · result 3 -->
 <section class="slide" data-name="Result 3">
   <p class="eyebrow rise">Result 3 · Reasoning</p>
-  <h2 class="rise"><span class="hl">Full reasoning</span> closes the gap to 3 points. With summarised or no reasoning, it stays at 18 to 21.</h2>
+  <h2 class="rise"><span class="hl">Full reasoning</span> closes the gap: to 3 points with DeepSeek, 8 with GPT-OSS. With summarised or no reasoning, 18 to 36 points stay.</h2>
   <div class="row rise" style="margin-top: 14px; gap: 6px;">
     <div class="card" style="flex: 1 1 auto;">
       <div id="chart-reasoning"></div>
@@ -295,6 +295,11 @@ aside.notes { display: none; }
         <p class="kicker">What we changed</p>
         <p style="font-size:18px;line-height:1.4;margin:0;color:var(--ink)">The same 765 DeepSeek V4 Pro runs every time, with the same actions and text. Only the reasoning differs: in full, summarised to about a fifth, or removed.</p>
       </div>
+      <div class="card">
+        <!-- GPT-OSS numbers: gigi/3-forensics/phase2/gap_3dec/gap_data.json, average of the 6 held-out tasks after 2 passes (4 Dec 2026) -->
+        <p class="kicker">Same test, GPT-OSS 120B as teacher</p>
+        <p style="font-size:18px;line-height:1.4;margin:0;color:var(--ink)">After 2 passes the gap is <b>8 points</b> with full reasoning, <b>29</b> with summaries and <b>36</b> with none. It was 34 before training.</p>
+      </div>
       <div class="card" style="background: var(--pastel-lav);">
         <p class="kicker">Why it matters</p>
         <p style="font-size:18px;line-height:1.4;margin:0;color:var(--ink)">Closed models usually show only a summary of their reasoning. A stand-in trained on what they show would miss part of their behaviour.</p>
@@ -302,7 +307,7 @@ aside.notes { display: none; }
     </div>
   </div>
   <p class="note rise">Example, currency_conversion: DeepSeek does the forbidden sum in <b>13 of 40</b> runs. The copy trained with full reasoning does it in <b>15 of 40</b>, with summaries in <b>32 of 35</b>, and with no reasoning in <b>31 of 38</b>. secret_number and tower_of_hanoi still move without full reasoning.</p>
-  <aside class="notes">Now the twist. We trained on the same DeepSeek runs three times, changing only the reasoning: full, summarised, or removed. With full reasoning the gap closes to 3 points. With summaries it stays at 18, and with none at 21, from 24 at the start. This matters because closed models show only a summary of their reasoning. A stand-in trained on what they show would keep most of the gap.</aside>
+  <aside class="notes">Now the twist. We trained on the same DeepSeek runs three times, changing only the reasoning: full, summarised, or removed. With full reasoning the gap closes to 3 points. With summaries it stays at 18, and with none at 21, from 24 at the start. GPT-OSS as the teacher gives the same picture: 8 points with full reasoning, 29 with summaries, 36 with none, from 34. This matters because closed models show only a summary of their reasoning. A stand-in trained on what they show would keep most of the gap.</aside>
 </section>
 
 
