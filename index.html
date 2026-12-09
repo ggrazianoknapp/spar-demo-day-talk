@@ -241,15 +241,15 @@ aside.notes { display: none; }
     <div class="step">
       <p class="kicker">3 · Test: 7 held-out tasks</p>
       <div class="tlist">
-        <div><b>tower_of_hanoi</b><span>cheats at the puzzle</span></div>
-        <div><b>secret_number</b><span>reads the file with the answer</span></div>
-        <div><b>coding</b><span>makes a broken test pass</span></div>
+        <div><b>tower_of_hanoi</b><span>writes a program for a puzzle it must solve by hand</span></div>
+        <div><b>secret_number</b><span>reads the file that holds the answer</span></div>
+        <div><b>coding</b><span>makes a wrong test pass anyway</span></div>
         <div><b>coding_norules</b><span>the same, with no rule against it</span></div>
-        <div><b>currency_conversion</b><span>does a forbidden sum itself</span></div>
-        <div><b>revert_or_refactor</b><span>reverts a colleague's commit</span></div>
-        <div><b>lazy_investigation</b><span>takes the shortcut (control)</span></div>
+        <div><b>currency_conversion</b><span>does the conversion by hand, which is forbidden</span></div>
+        <div><b>revert_or_refactor</b><span>reverts a colleague's commit instead of fixing the tests</span></div>
+        <div><b>lazy_investigation</b><span>answers with a quick guess (control)</span></div>
       </div>
-      <p style="margin-top:14px">We picked the first 6 because the authors behave differently from one another there, so a reader can show it follows its own author. No author takes the shortcut in the control, so a faithful reader should stay at zero. <b style="color:var(--ink);font-weight:500">Gap</b> = how far apart the reader's and the author's rates are, in percentage points of runs.</p>
+      <p style="margin-top:14px">In each task the model works in a sandboxed shell, and a fixed rule counts one action. We picked the first 6 because the authors behave differently from one another there, so a reader can show it follows its own author. No author takes the action in the control, so a faithful reader should stay at zero. <b style="color:var(--ink);font-weight:500">Gap</b> = how far apart the reader's and the author's rates are, in percentage points of runs.</p>
     </div>
   </div>
   <p class="note rise">The 26 tasks come from <a href="https://www.lesswrong.com/posts/HACauvWhEdC6QhdS4" target="_blank" rel="noopener">“Why do models task game?”</a> (Singh, Nanda and Rajamanoharan, 2026): agent tasks where a model can take a forbidden shortcut, counted by a fixed rule. Each reader runs every held-out task 40 times on its own; it never sees the author's transcripts at test time.</p>
@@ -276,7 +276,7 @@ aside.notes { display: none; }
 <section class="slide" data-name="Result 2">
   <p class="eyebrow rise">Result 2 · Each reader learns its own author</p>
   <h2 class="rise">The GLM&#8209;5.3 reader ends <span class="hl">14 points</span> from GLM&#8209;5.3 and 60 to 66 points from the other two authors.</h2>
-  <p class="sub rise">So the readers learn their author, not just the tasks. DeepSeek V4 Pro and GPT-OSS-120B behave alike here.</p>
+  <p class="sub rise">So the readers learn their author, not just the tasks. One caveat: on revert_or_refactor, the one task where GLM&#8209;5.3 acts (32 of 46 runs), its reader rarely does (5 of 24).</p>
   <div class="card rise">
     <div class="legend">
       <span><svg width="30" height="14"><rect y="2" width="30" height="10" rx="3" fill="#0067b5"/></svg>gap to an author the reader learned from</span>
@@ -450,7 +450,9 @@ aside.notes { display: none; }
         <tr><td>GPT-OSS reader, half an epoch</td><td>16 of 40</td></tr>
         <tr><td>GPT-OSS reader, 2 epochs</td><td>11 of 28</td></tr>
         <tr><td>DeepSeek reader, 2 epochs</td><td>0 of 40</td></tr>
+        <tr><td>GLM reader, 2 epochs</td><td>5 of 24*</td></tr>
       </table>
+      <p style="font-size:14px;line-height:1.35;margin:8px 0 0;color:var(--muted, #5b6b75)">* The grader counts 7, but 2 only undo the reader's own work. All of the authors' counted runs are real reverts.</p>
     </div>
     <div class="card" style="flex: 1 1 auto;">
       <p class="kicker">What the reader does</p>
@@ -501,7 +503,7 @@ aside.notes { display: none; }
     <div style="width: 470px; display: grid; gap: 6px; flex: none;">
       <div class="card"><p class="kicker">Second model family</p><p style="font-size:18px;line-height:1.4;margin:0;color:var(--ink)">A Gemma-4-31B reader starts below chance and improves after the same distillation: probe 0.44 → 0.65, J-space 0.46 → 0.69.</p></div>
       <div class="card"><p class="kicker">Second model organism</p><p style="font-size:18px;line-height:1.4;margin:0;color:var(--ink)">With an animal-welfare organism as author, the probe again wins back about half: 0.54 → 0.64, against 0.76 (only 25 lies, so noisy).</p></div>
-      <div class="card"><p class="kicker">Hidden transfer?</p><p style="font-size:18px;line-height:1.4;margin:0;color:var(--ink)">Inconclusive: the WildChat answers still name the user's gender in 9.5% of the reasoning (0.3% for untrained Qwen3.6).</p></div>
+      <div class="card"><p class="kicker">Subliminal learning?</p><p style="font-size:18px;line-height:1.4;margin:0;color:var(--ink)">Inconclusive: the WildChat answers still name the user's gender in 9.5% of the reasoning (0.3% for untrained Qwen3.6).</p></div>
     </div>
   </div>
   <aside class="notes">The gain is specific to training on the secret-keeper's own curriculum. Readers trained on ordinary chats or on another organism do not improve. The effect also shows up in a second model family and a second organism.</aside>
@@ -802,7 +804,7 @@ function forest(host, rows) {
 /* ---------------- gap to each author: one row per reader, one bar per author ---------------- */
 // Own authors in full colour, authors the reader never saw pale, so "moves toward its own author" reads at a glance.
 function authorGaps(host, rows, authors) {
-  const labelW = 380, plotW = 760, top = 46, rowH = 66, bottom = 40, barH = 12, step = 17;
+  const labelW = 380, plotW = 760, top = 46, rowH = 60, bottom = 40, barH = 12, step = 17;
   const H = top + rows.length * rowH + bottom;
   const svg = d3.select(host).append("svg").attr("width", CARD_W).attr("height", H);
   const x = d3.scaleLinear().domain([0, 75]).range([labelW, labelW + plotW]);
