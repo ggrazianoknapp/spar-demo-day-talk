@@ -5,6 +5,10 @@ Giuseppe Graziano and Tianqin Meng, mentored by John Yan and Yuqi Sun.
 
 **Present it:** https://ggrazianoknapp.github.io/spar-demo-day-talk/
 
+**Poster:** [download the PNG](https://ggrazianoknapp.github.io/spar-demo-day-talk/poster/poster.png) · [PDF](https://ggrazianoknapp.github.io/spar-demo-day-talk/poster/poster.pdf)
+
+[![The poster](poster/poster.png)](https://ggrazianoknapp.github.io/spar-demo-day-talk/poster/poster.png)
+
 - Arrow keys, space or a clicker to move; `F` for full screen; `N` for speaker notes.
 - Slides 1-10 are the talk (black-box half, then white-box half); slides 11-18 are backup for questions.
 - `slides.pdf` is the same deck as a PDF, in case the internet fails on the day.
