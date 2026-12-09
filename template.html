@@ -77,6 +77,10 @@ svg .hit:hover { fill: var(--bg); }
 .title-grid { display: grid; grid-template-columns: 1fr 600px; gap: 40px; align-items: center; height: 760px; }
 .people { display: grid; gap: 6px; font-size: 20px; border-top: 1px solid var(--line); padding-top: 22px; max-width: 760px; }
 .people b { color: var(--ink); font-weight: 400; font-size: 24px; }
+.dl { display: inline-flex; align-items: center; gap: 12px; margin-top: 26px; padding: 12px 18px 12px 12px; background: var(--card); border-radius: 10px; text-decoration: none; color: var(--ink); font-size: 18px; width: fit-content; }
+.dl img { width: 112px; height: 63px; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
+.dl span { display: grid; gap: 2px; } .dl small { color: var(--text); font-size: 14px; }
+.dl:hover { color: var(--accent); }
 .title-art { position: relative; width: 600px; height: 600px; }
 .title-art .grid { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 50px 50px; background-position: -1px -1px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .title-art .grid i { position: absolute; width: 49px; height: 49px; background: var(--celeste); }
@@ -121,7 +125,7 @@ svg .hit:hover { fill: var(--bg); }
 .fcard .k { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; opacity: .6; }
 .fcard b.big { font-weight: var(--display-weight); font-size: 96px; letter-spacing: -0.03em; line-height: 1; margin: 22px 0 14px; display: block; }
 .fcard p { font-size: 20px; line-height: 1.35; margin: 0; color: #2a3a44; }
-.links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+.links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
 .links a { display: block; background: var(--card); border-radius: 8px; padding: 16px 20px; text-decoration: none; font-size: 15px; line-height: 1.35; color: var(--text); }
 .links a b { display: block; color: var(--ink); font-weight: 500; font-size: 16px; margin-bottom: 3px; }
 .links a:hover b { color: var(--accent); }
@@ -171,6 +175,7 @@ aside.notes { display: none; }
         <b>Giuseppe Graziano · Tianqin Meng</b>
         <span>Mentors: John Yan and Yuqi Sun</span>
       </div>
+      <a class="dl rise" href="poster/poster.png" download="spar-hermeneutics-poster.png"><img src="poster/poster.png" alt="Thumbnail of the poster"><span>Download the poster ↓<small>PNG, 3840 × 2160</small></span></a>
     </div>
     <div class="title-art rise"><div class="grid" aria-hidden="true"></div><canvas id="murmur" role="img" aria-label="Dots fall from a closed model into an open one, which takes on the same pattern"></canvas><span class="art-label" style="top:24px">A model we can't open</span><span class="art-label" style="top:324px">The open stand-in, learning from its transcripts</span></div>
   </div>
@@ -366,6 +371,7 @@ aside.notes { display: none; }
     <a href="https://github.com/yanjo115/hermeneutics-spar2026" target="_blank" rel="noopener"><b>Code and results →</b>github.com/yanjo115/hermeneutics-spar2026</a>
     <a href="https://www.lesswrong.com/posts/CZLhfNGaDqtYxvGJD" target="_blank" rel="noopener"><b>The idea: model hermeneutics →</b>lesswrong.com/posts/CZLhfNGaDqtYxvGJD</a>
     <a href="https://github.com/gkroiz/agent-interp-envs" target="_blank" rel="noopener"><b>The agent tasks →</b>github.com/gkroiz/agent-interp-envs</a>
+    <a href="poster/poster.png" download="spar-hermeneutics-poster.png"><b>The poster ↓</b>Download as PNG (3840 × 2160)</a>
   </div>
   <p class="rise" style="margin:26px 0 0;font-size:20px;color:var(--ink)">Giuseppe Graziano · Tianqin Meng <span style="color:var(--text)">· mentored by John Yan and Yuqi Sun</span></p>
   <aside class="notes">So, can an open model stand in for a closed one? Yes, if it learns from the author's full reasoning: then it acts like its own author on new tasks, and looking inside it catches lies better than reading the transcript. But closed models show only a summary of their reasoning, and with a summary most of the gap stays. Our limits: one seed, one reader model, and open authors playing closed ones. Thank you!</aside>
