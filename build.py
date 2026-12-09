@@ -104,6 +104,11 @@ def main():
     marker = "/*__DATA__*/null"
     assert marker in html, "data marker missing from template.html"
     (HERE / "index.html").write_text(html.replace(marker, json.dumps(data, separators=(",", ":"))))
+    # the SPAR poster (9 Dec 2026): one 1920 x 1080 page, same data, served at /poster/
+    poster = (HERE / "poster_template.html").read_text()
+    assert marker in poster, "data marker missing from poster_template.html"
+    (HERE / "poster").mkdir(exist_ok=True)
+    (HERE / "poster" / "index.html").write_text(poster.replace(marker, json.dumps({"report": data["report"], "tq": data["tq"]}, separators=(",", ":"))))
     print("wrote index.html,", len(data["headline"]), "headline rows")
 
 
