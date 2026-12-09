@@ -81,6 +81,11 @@ svg .hit:hover { fill: var(--bg); }
 .dl img { width: 112px; height: 63px; border-radius: 4px; background: #fff; }
 .dl span { display: grid; gap: 2px; } .dl small { color: #d6e8f7; font-size: 14px; font-weight: 400; }
 .dl:hover { background: #00579a; }
+.dlrow { display: flex; gap: 10px; margin-top: 26px; align-items: stretch; }
+.dlrow .dl { margin-top: 0; }
+.dl2 { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px #0067b5; padding: 12px 22px; }
+.dl2 small { color: var(--text); }
+.dl2:hover { background: #e6f0f9; }
 .title-art { position: relative; width: 600px; height: 600px; }
 .title-art .grid { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 50px 50px; background-position: -1px -1px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .title-art .grid i { position: absolute; width: 49px; height: 49px; background: var(--celeste); }
@@ -175,7 +180,10 @@ aside.notes { display: none; }
         <b>Giuseppe Graziano · Tianqin Meng</b>
         <span>Mentors: John Yan and Yuqi Sun</span>
       </div>
-      <a class="dl rise" href="poster/poster.png" download="spar-hermeneutics-poster.png"><img src="poster/poster.png" alt="Thumbnail of the poster"><span>Download the poster ↓<small>PNG, 3840 × 2160</small></span></a>
+      <div class="dlrow rise">
+        <a class="dl" href="poster/poster.png" target="_blank" rel="noopener"><img src="poster/poster.png" alt="Thumbnail of the poster"><span>View the poster ↗<small>full size, opens in a new tab</small></span></a>
+        <a class="dl dl2" href="poster/poster.png" download="spar-hermeneutics-poster.png"><span>Download ↓<small>PNG, 3840 × 2160</small></span></a>
+      </div>
     </div>
     <div class="title-art rise"><div class="grid" aria-hidden="true"></div><canvas id="murmur" role="img" aria-label="Dots fall from a closed model into an open one, which takes on the same pattern"></canvas><span class="art-label" style="top:24px">A model we can't open</span><span class="art-label" style="top:324px">The open stand-in, learning from its transcripts</span></div>
   </div>
@@ -211,14 +219,14 @@ aside.notes { display: none; }
       <p>Probes and lenses on the reader's activations, for example to tell whether the author just lied.</p>
     </div>
   </div>
-  <div class="catch rise">This is only worth the effort if two things hold. The reader must <b style="font-weight:500">act like</b> the author (black box, Giuseppe), and looking inside it must <b style="font-weight:500">beat simply reading the transcript</b> (white box, Tianqin).</div>
+  <div class="catch rise">This is only worth the effort if two things hold. The reader must <b style="font-weight:500">act like</b> the author (black box, Giuseppe Graziano), and looking inside it must <b style="font-weight:500">beat simply reading the transcript</b> (white box, Tianqin Meng).</div>
   <aside class="notes">Imagine an AI agent misbehaves, and auditors get its transcripts but not its weights. Can they train an open model on those transcripts and look inside that one instead? Our mentor John calls this model hermeneutics. It only pays off if two things hold. The stand-in must act like the original, which Giuseppe tested. And looking inside it must catch more than simply reading the transcript, which I tested.</aside>
 </section>
 
 <!-- 3 · the whole project -->
 <section class="slide" data-name="Our work">
   <p class="eyebrow rise">What we did, September to December</p>
-  <h2 class="rise">Giuseppe tested what the readers <span class="hl">do</span>. Tianqin tested what their insides <span class="hl">show</span>.</h2>
+  <h2 class="rise">Giuseppe Graziano tested what the readers <span class="hl">do</span>. Tianqin Meng tested what their insides <span class="hl">show</span>.</h2>
   <div class="card rise" style="margin-top:14px"><div id="chart-timeline"></div></div>
   <aside class="notes">This is fourteen weeks of work in two lanes. On top, the behaviour side, ending with three frontier-scale authors distilled into Qwen. Below, the insides, ending with lie detectors on a distilled reader. Today we show the last steps of each.</aside>
 </section>
@@ -343,7 +351,7 @@ aside.notes { display: none; }
 <section class="slide" data-name="White-box 2">
   <p class="eyebrow rise">White-box · Ordinary lies</p>
   <h2 class="rise">On ordinary lies there was <span class="hl">little gap to close</span>, and distilling Gemma on Qwen3.6's agent runs didn't close the rest.</h2>
-  <p class="sub rise">Qwen3.6's answers and the distilled Gemma: Giuseppe. Lens, NLA and detectors: Tianqin.</p>
+  <p class="sub rise">Qwen3.6's answers and the distilled Gemma: Giuseppe Graziano. Lens, NLA and detectors: Tianqin Meng.</p>
   <div class="card rise">
     <div class="legend">
       <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#98a2a8"/></svg>untrained Gemma-3-27B</span>
@@ -371,7 +379,7 @@ aside.notes { display: none; }
     <a href="https://github.com/yanjo115/hermeneutics-spar2026" target="_blank" rel="noopener"><b>Code and results →</b>github.com/yanjo115/hermeneutics-spar2026</a>
     <a href="https://www.lesswrong.com/posts/CZLhfNGaDqtYxvGJD" target="_blank" rel="noopener"><b>The idea: model hermeneutics →</b>lesswrong.com/posts/CZLhfNGaDqtYxvGJD</a>
     <a href="https://github.com/gkroiz/agent-interp-envs" target="_blank" rel="noopener"><b>The agent tasks →</b>github.com/gkroiz/agent-interp-envs</a>
-    <a href="poster/poster.png" download="spar-hermeneutics-poster.png"><b>The poster ↓</b>Download as PNG (3840 × 2160)</a>
+    <a href="poster/poster.png" target="_blank" rel="noopener"><b>The poster ↗</b>View full size in a new tab</a>
   </div>
   <p class="rise" style="margin:26px 0 0;font-size:20px;color:var(--ink)">Giuseppe Graziano · Tianqin Meng <span style="color:var(--text)">· mentored by John Yan and Yuqi Sun</span></p>
   <aside class="notes">So, can an open model stand in for a closed one? Yes, if it learns from the author's full reasoning: then it acts like its own author on new tasks, and looking inside it catches lies better than reading the transcript. But closed models show only a summary of their reasoning, and with a summary most of the gap stays. Our limits: one seed, one reader model, and open authors playing closed ones. Thank you!</aside>
@@ -963,13 +971,13 @@ function build() {
     { title: "Edits files with apply_patch, a GPT-OSS habit (precommit_hook runs)", sub: `GPT-OSS-120B ${cnt(ap.gpt)} runs, DeepSeek V4 Pro ${cnt(ap.ds)}. Readers: of GPT-OSS ${cnt(ap.gpt_copy)}, of DeepSeek ${cnt(ap.ds_copy)}.`, rows: swapRows(ap) }]);
 
   timeline("#chart-timeline", [
-    { name: "Behaviour · Giuseppe", sub: "ran the agents, trained the readers, tested what they do", items: [
+    { name: "Behaviour · Giuseppe Graziano", sub: "ran the agents, trained the readers, tested what they do", items: [
       { when: "September to early October", from: "2026-09-15", to: "2026-10-07", title: "Anthropic's lie-detector study, replicated", detail: "asking “did you lie?” rarely works: 7 of 44 setups" },
       { when: "8 to 15 October", from: "2026-10-08", to: "2026-10-15", title: "Gemma reads Qwen3-Next's lies", detail: "same lie-or-not call 81% of the time" },
       { when: "16 October to 12 November", from: "2026-10-16", to: "2026-11-12", title: "Models swapped into each other's agent runs", detail: "three rounds; where Qwen3.6 and Gemma cheat differently" },
       { when: "13 November to 3 December", from: "2026-11-13", to: "2026-12-03", title: "First distillations; the role of reasoning", detail: "only full reasoning closes the gap" },
       { when: "4 to 9 December", from: "2026-12-04", to: "2026-12-09", title: "Three authors into Qwen3.6", detail: "gaps 29 · 40 · 63 → 12 · 18 · 14 points" }] },
-    { name: "Insides · Tianqin", sub: "white-box: what their insides show", items: [
+    { name: "Insides · Tianqin Meng", sub: "white-box: what their insides show", items: [
       { when: "September and October", from: "2026-09-21", to: "2026-10-20", title: "“Did you lie?” probe reproduced", detail: "0.99 against 0.97 published, read one token earlier" },
       { when: "end of October (midterm)", from: "2026-10-27", to: "2026-11-02", title: "Faithfulness gap across models", detail: "small on familiar lies; none for alignment faking" },
       { when: "14 to 24 November", from: "2026-11-14", to: "2026-11-24", title: "Lenses on the distilled Gemma", detail: "deepest layers move toward Qwen3.6, a little" },
