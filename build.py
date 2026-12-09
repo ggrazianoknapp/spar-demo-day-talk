@@ -89,11 +89,17 @@ def extract(src):
 def main():
     data_path = HERE / "talk_data.json"
     if len(sys.argv) > 1:
+        old = json.loads(data_path.read_text()) if data_path.exists() else {}
         data = extract(sys.argv[1])
+        if "multi" in old:   # multi-teacher round (8 Dec 2026): written by hand from gigi/3-forensics/phase2/call_8dec/over_training.json
+            data["multi"] = old["multi"]
         if len(sys.argv) > 2:
             data["tq"] = extract_tq(sys.argv[2])
         data_path.write_text(json.dumps(data, indent=1))
     data = json.loads(data_path.read_text())
+    # 9 Dec 2026: the final report's numbers (three-author round, earlier reasoning round), made by
+    # gigi/3-forensics/phase2/talk_poster_9dec/talk_poster_data.py in hermeneutics-spar2026 and copied here
+    data["report"] = json.loads((HERE / "report_data.json").read_text())
     html = (HERE / "template.html").read_text()
     marker = "/*__DATA__*/null"
     assert marker in html, "data marker missing from template.html"
