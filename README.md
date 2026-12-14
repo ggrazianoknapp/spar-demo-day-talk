@@ -16,9 +16,9 @@ Giuseppe Graziano and Tianqin Meng, mentored by John Yan and Yuqi Sun.
 **Poster:** https://ggrazianoknapp.github.io/spar-demo-day-talk/poster/ (1920×1080, one page). `poster/poster.png` (3840×2160) and
 `poster/poster.pdf` are the files to submit; it reads the same data as the slides.
 
-The numbers match the final report (9 December 2026). The black-box slides read `report_data.json`, made by
+The numbers match the final report (14 December 2026). The black-box slides read `report_data.json`, made by
 `gigi/3-forensics/phase2/talk_poster_9dec/talk_poster_data.py` in
-[yanjo115/hermeneutics-spar2026](https://github.com/yanjo115/hermeneutics-spar2026): three authors (DeepSeek V4 Pro,
+[yanjo115/hermeneutics-spar2026](https://github.com/yanjo115/hermeneutics-spar2026): three targets (DeepSeek V4 Pro,
 GPT-OSS-120B, GLM-5.3) distilled into Qwen3.6-27B, tested on 6 held-out tasks plus a control, and the earlier round's
 reasoning comparison on the three tasks held out in both rounds. White-box numbers are the ones printed on Tianqin's
 charts in `tianq/experiments/internal_readout_gap/report/`. To rebuild after new results:
