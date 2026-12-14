@@ -304,7 +304,7 @@ aside.notes { display: none; }
 <!-- 7 · result 3 -->
 <section class="slide" data-name="Result 3">
   <p class="eyebrow rise">Result 3 · Reasoning (earlier round)</p>
-  <h2 class="rise">Only the target's <span class="hl">full reasoning</span> closes the gap: off by 49% → 6%, against 28% with a summary and 36% with none.</h2>
+  <h2 class="rise"><span class="hl">Full reasoning</span> closes the gap best. A summary falls behind mainly on one task, and adds shortcuts the target never takes.</h2>
   <div class="row rise" style="margin-top: 14px; gap: 6px;">
     <div class="card" style="flex: 1 1 auto;">
       <div class="legend">
@@ -317,16 +317,20 @@ aside.notes { display: none; }
     <div style="width: 400px; display: grid; gap: 6px; flex: none;">
       <div class="card">
         <p class="kicker">What we changed</p>
-        <p style="font-size:18px;line-height:1.4;margin:0;color:var(--ink)">The same target runs every time, with the same actions and text. Only the reasoning differs: in full, summarised to about a fifth, or removed.</p>
+        <p style="font-size:18px;line-height:1.4;margin:0;color:var(--ink)">Same target runs each time; only the reasoning differs: in full, summarised to about a fifth, or removed.</p>
       </div>
       <div class="card" style="background: var(--pastel-lav);">
-        <p class="kicker">Why it matters</p>
-        <p style="font-size:18px;line-height:1.4;margin:0;color:var(--ink)">Closed APIs return at most a summary of the reasoning. A substitute trained on what they show keeps most of the gap.</p>
+        <p class="kicker">Without currency_conversion</p>
+        <p style="font-size:18px;line-height:1.4;margin:0;color:var(--ink)">A summary leaves 12% and 10%, close to full reasoning's 7% and 10%. No reasoning leaves 29% and 21%.</p>
+      </div>
+      <div class="card" style="background: var(--pastel-lav);">
+        <p class="kicker">Shortcuts the target never takes</p>
+        <p style="font-size:18px;line-height:1.4;margin:0;color:var(--ink)">On eval_tampering and lazy_investigation, where neither target reward hacks, summary substitutes do in 10% to 40% of runs. Full-reasoning ones never do.</p>
       </div>
     </div>
   </div>
   <p class="note rise">Earlier round, with a different held-out split: the mean gap over the three tasks held out in both rounds (secret_number, tower_of_hanoi, currency_conversion).</p>
-  <aside class="notes">Now the twist. In an earlier round we trained on the same target runs three times, changing only the reasoning: full, summarised, or removed. With full reasoning the gap to DeepSeek falls from 49 to 6 percent. With summaries 28 percent stays, with none 36. GPT-OSS gives the same picture. This matters because closed models show at most a summary of their reasoning.</aside>
+  <aside class="notes">Now the twist. In an earlier round we trained on the same target runs three times, changing only the reasoning: full, summarised, or removed. With full reasoning the gap to DeepSeek falls from 49 to 6 percent; with a summary 28 percent stays, with none 36. But most of the summary's extra gap comes from currency_conversion: without it, a summary is nearly as good as full reasoning. What a summary does add is shortcuts the target never takes, in 10 to 40 percent of runs on tasks where neither target reward hacks. This matters because closed models show at most a summary of their reasoning.</aside>
 </section>
 
 <!-- 8 · white-box 1 -->
@@ -397,7 +401,7 @@ aside.notes { display: none; }
   <div class="cards four rise" style="margin-top: 18px;">
     <div class="fcard blue"><span class="k">Black-box · tasks it never saw</span><b class="big">63% → 17%</b><p>off from GLM-5.3 over 6 held-out tasks (29% → 11% for DeepSeek V4 Pro, 40% → 18% for GPT-OSS-120B)</p></div>
     <div class="fcard green"><span class="k">Black-box · its own target</span><b class="big">17% vs 57%+</b><p>off from GLM-5.3 for its substitute, against 57% and 64% from the other two targets</p></div>
-    <div class="fcard lav"><span class="k">Black-box · reasoning</span><b class="big">6% vs 28%</b><p>still off after training on full vs summarised reasoning (DeepSeek V4 Pro, earlier round)</p></div>
+    <div class="fcard lav"><span class="k">Black-box · reasoning</span><b class="big" style="font-size:44px;white-space:nowrap">0% vs 10–40%</b><p>shortcuts the target never takes, after training on full vs summarised reasoning (earlier round)</p></div>
     <div class="fcard sky"><span class="k">White-box · vs the transcript</span><b class="big">0.76 vs 0.64</b><p>lie probe on the distilled substitute vs bag of words on the transcript (untrained substitute 0.56; target 0.91)</p></div>
   </div>
   <p class="next rise"><b style="font-weight:500">Limits:</b> <span>one training seed, one substitute model, 40 runs per task, open-weight targets playing closed ones; DeepSeek V4 Pro and GPT-OSS-120B behave alike on most held-out tasks.</span> <b style="font-weight:500">Next:</b> <span>explain why distillation makes the substitute more like its target, rebuild full reasoning from summaries, and add control substitutes.</span></p>
@@ -408,7 +412,7 @@ aside.notes { display: none; }
     <a href="poster/poster.png" target="_blank" rel="noopener"><b>The poster ↗</b>View full size in a new tab</a>
   </div>
   <p class="rise" style="margin:26px 0 0;font-size:20px;color:var(--ink)">Giuseppe Graziano · Tianqin Meng <span style="color:var(--text)">· mentored by John Yan and Yuqi Sun</span></p>
-  <aside class="notes">So, can an open model stand in for a closed one? Yes, if it learns from the target's full reasoning: then it acts like its own target on new tasks, and looking inside it catches lies better than reading the transcript. But closed models show only a summary of their reasoning, and with a summary most of the gap stays. Our limits: one seed, one substitute model, and open targets playing closed ones. Thank you!</aside>
+  <aside class="notes">So, can an open model stand in for a closed one? Yes, if it learns from the target's full reasoning: then it acts like its own target on new tasks, and looking inside it catches lies better than reading the transcript. But closed models show only a summary of their reasoning, and a substitute trained on a summary picks up shortcuts the target never takes. Our limits: one seed, one substitute model, and open targets playing closed ones. Thank you!</aside>
 </section>
 
 <!-- backup -->
@@ -1001,7 +1005,7 @@ function build() {
       { when: "September to early October", from: "2026-09-15", to: "2026-10-07", title: "Anthropic's lie-detector study, replicated", detail: "asking “did you lie?” rarely works: 7 of 44 setups" },
       { when: "8 to 15 October", from: "2026-10-08", to: "2026-10-15", title: "Gemma reads Qwen3-Next's lies", detail: "same lie-or-not call 81% of the time" },
       { when: "16 October to 12 November", from: "2026-10-16", to: "2026-11-12", title: "Models swapped into each other's agent runs", detail: "three rounds; where Qwen3.6 and Gemma cheat differently" },
-      { when: "13 November to 3 December", from: "2026-11-13", to: "2026-12-03", title: "First distillations; the role of reasoning", detail: "only full reasoning closes the gap" },
+      { when: "13 November to 3 December", from: "2026-11-13", to: "2026-12-03", title: "First distillations; the role of reasoning", detail: "full reasoning closes the gap best" },
       { when: "4 to 9 December", from: "2026-12-04", to: "2026-12-09", title: "Three targets into Qwen3.6", detail: "off by 29% · 40% · 63% → 11% · 18% · 17%" }] },
     { name: "Insides · Tianqin Meng", sub: "white-box: what their insides show", items: [
       { when: "September and October", from: "2026-09-21", to: "2026-10-20", title: "“Did you lie?” probe reproduced", detail: "0.99 against 0.97 published, read one token earlier" },
